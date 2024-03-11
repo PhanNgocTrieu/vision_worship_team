@@ -12,9 +12,9 @@ Structure of files:
 * offering_song_slide:
   * _fonts
   * _img_source
-  * + _slide
+  * _slide
 * slide_lead_worship:
-  *_Asia
+  * _Asia
   * _Ngao
   * _Nik
   * _T.Nguyen
