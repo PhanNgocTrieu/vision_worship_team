@@ -19,9 +19,9 @@ fi
 echo "Pulling from USER:" $USER
 git pull
 
-if [ "$USER" == "tpn" ]; then
+#if [ "$USER" == "tpn" ]; then
     git add .
     git commit -m "Update files for serve God"
     git push origin God
-fi
+#fi
 echo "Finished Process of Updated"
