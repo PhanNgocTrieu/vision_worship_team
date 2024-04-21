@@ -10,8 +10,8 @@ Each sub-folder of structure would container { Fonts, Images, Slides }.
 Structure of files:
 * _reference_songs: which lists all of songs that we have and may be
 * offering_song_slide:
-  * _fonts
-  * _img_source
+  * _fonts (if external font)
+  * _img_source (option)
   * _slide
 * slide_lead_worship:
   * _Asia
