@@ -47,6 +47,8 @@ node tools/build-video-posters.mjs && python3 tools/build-backgrounds.py
 
 ## Đưa lên mạng
 
-`out/` là file tĩnh, đặt ở host nào cũng được. Nếu site nằm ở đường dẫn con: `BASE_PATH=/vision_worship_team pnpm build`.
+Mỗi lần push lên nhánh `God`, `.github/workflows/deploy.yml` tự kiểm tra, build và đưa site lên GitHub Pages: <https://phanngoctrieu.github.io/vision_worship_team/>.
 
-Lưu ý: repo này private, nhưng site đưa lên GitHub Pages thì ai có link cũng xem được, gồm cả danh sách tên file ở trang Tài liệu. Muốn chỉ team xem được thì cần host có đăng nhập.
+Lưu ý: repo và site đều công khai, ai cũng xem và tải được file trong `_wst_docs/`.
+
+Muốn đặt ở host khác: `out/` là file tĩnh; nếu nằm ở đường dẫn con thì build với `BASE_PATH=/duong-dan pnpm build`.
