@@ -1,0 +1,141 @@
+/* Ghép Slide maker vào V-Worship: bảng màu navy / gold / cream (tailwind.config.ts) và menu chung.
+   Nạp sau style.css; style.css giữ nguyên như bản lyric-slide-maker gốc. */
+
+[data-theme=light] {
+    --ui-bg: #fbf9f4;
+    --panel: #ffffff;
+    --panel2: #f5f1e7;
+    --field: #ffffff;
+    --line: #e0d7be;
+    --line2: #b9c5e0;
+    --drag: #ede7d6;
+    --txt: #161e38;
+    --txt2: #2b3e68;
+    --txt3: #222f52;
+    --mut: #5a6fa0;
+    --acc: #eacb4a;
+    --acc-ink: #161e38;
+    --acc-txt: #8c701b;
+    --acc-soft: rgba(234, 203, 74, .2);
+    --toast: #1c2745;
+}
+
+[data-theme=dark] {
+    --acc: #eacb4a;
+    --acc-ink: #161e38;
+    --acc-txt: #f0d96e;
+    --acc-soft: rgba(234, 203, 74, .14);
+}
+
+header {
+    justify-content: flex-start
+}
+
+.brand {
+    color: var(--txt);
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none
+}
+
+.brand img {
+    border-radius: 50%;
+    object-fit: cover
+}
+
+.sitenav {
+    display: flex;
+    gap: 4px
+}
+
+.sitenav a {
+    padding: 6px 12px;
+    border-radius: 8px;
+    color: var(--txt2);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap
+}
+
+.sitenav h1 {
+    display: inline;
+    font: inherit;
+    letter-spacing: 0
+}
+
+.sitenav a:hover {
+    background: var(--panel2)
+}
+
+.sitenav a[aria-current] {
+    background: var(--acc-soft);
+    color: var(--txt)
+}
+
+.hbtns {
+    margin-left: auto
+}
+
+.catalogbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    margin-bottom: 14px
+}
+
+.catalogbar label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--txt2)
+}
+
+.catalogbar input {
+    flex: 1 1 220px;
+    max-width: 420px;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--field);
+    color: var(--txt);
+    font: inherit;
+    font-size: 14px
+}
+
+@media(max-width:1000px) {
+    .ver {
+        display: none
+    }
+}
+
+/* Hẹp: menu xuống hàng thứ hai */
+@media(max-width:860px) {
+    header {
+        height: auto;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 10px 14px
+    }
+
+    .sitenav {
+        order: 9;
+        width: 100%;
+        overflow-x: auto
+    }
+}
+
+/* Điện thoại: chỉ còn logo để các nút vừa một hàng */
+@media(max-width:560px) {
+    .brand span {
+        display: none
+    }
+
+    header .btn {
+        padding: 8px 10px
+    }
+
+    header .btn.icon {
+        padding: 0
+    }
+}

@@ -1,0 +1,2060 @@
+:root {
+    --fg: #fff;
+    --font: 'Be Vietnam Pro';
+    --weight: 700;
+    --tt: none;
+}
+
+/* Giao diện tối (mặc định) */
+:root,
+[data-theme=dark] {
+    color-scheme: dark;
+    --ui-bg: #0c0f15;
+    --panel: #141924;
+    --panel2: #1a2030;
+    --field: #0f131c;
+    --line: #242b3a;
+    --line2: #364056;
+    --drag: #1d2433;
+    --txt: #e9ecf3;
+    --txt2: #c3c9d6;
+    --txt3: #d4d9e3;
+    --mut: #8891a6;
+    --acc: #f5b942;
+    --acc-ink: #1d1606;
+    --acc-txt: #f5b942;
+    --acc-soft: rgba(245, 185, 66, .13);
+    --card-shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 8px 24px rgba(0, 0, 0, .22);
+    --toast: #262b36;
+}
+
+/* Giao diện sáng */
+[data-theme=light] {
+    color-scheme: light;
+    --ui-bg: #f0f2f7;
+    --panel: #ffffff;
+    --panel2: #f5f6fa;
+    --field: #ffffff;
+    --line: #dde1ea;
+    --line2: #bcc3d0;
+    --drag: #e6e9f0;
+    --txt: #171a22;
+    --txt2: #363c49;
+    --txt3: #262b36;
+    --mut: #636b7d;
+    --acc: #f0ae2e;
+    --acc-ink: #1d1606;
+    --acc-txt: #a46a00;
+    --acc-soft: rgba(240, 174, 46, .16);
+    --card-shadow: 0 1px 2px rgba(20, 30, 50, .06), 0 6px 20px rgba(20, 30, 50, .07);
+    --toast: #262b36;
+}
+
+[hidden] {
+    display: none !important
+}
+
+* {
+    box-sizing: border-box
+}
+
+html,
+body {
+    margin: 0;
+    height: 100%
+}
+
+body {
+    background: var(--ui-bg);
+    color: var(--txt);
+    font: 15px/1.5 'Be Vietnam Pro', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased
+}
+
+button {
+    font: inherit;
+    cursor: pointer
+}
+
+header {
+    height: 64px;
+    padding: 0 22px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    justify-content: space-between
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px
+}
+
+.logo {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--acc);
+    display: grid;
+    place-items: center;
+    color: var(--acc-ink);
+    font-weight: 800
+}
+
+.ver {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--mut, #8a94a6);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 1px 7px;
+    cursor: default;
+    white-space: nowrap
+}
+
+h1 {
+    font-size: 17px;
+    margin: 0;
+    font-weight: 800;
+    letter-spacing: -.01em
+}
+
+.hbtns {
+    display: flex;
+    gap: 8px
+}
+
+.btn {
+    border: 1px solid var(--line);
+    background: var(--panel2);
+    color: var(--txt);
+    padding: 8px 14px;
+    border-radius: 9px;
+    font-weight: 600;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap
+}
+
+.btn:hover {
+    border-color: var(--line2)
+}
+
+.btn.sm {
+    padding: 6px 10px
+}
+
+.lbl-short {
+    display: none
+}
+
+.hint.full {
+    flex-basis: 100%
+}
+
+.btn.icon {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    justify-content: center;
+    font-size: 17px
+}
+
+.btn.pri {
+    background: var(--acc);
+    border-color: var(--acc);
+    color: var(--acc-ink)
+}
+
+.btn.pri:hover {
+    filter: brightness(1.06)
+}
+
+.btn:disabled {
+    opacity: .55;
+    cursor: wait
+}
+
+/* Bố cục: điều hướng (trái) | nội dung (giữa) | thanh kéo | xem trước (phải). Mỗi cột cuộn riêng.
+   grid-template-rows: minmax(0, 1fr) — hàng không được giãn theo nội dung (nếu không, cột dài nhất
+   kéo cả trang dài ra và cột xem trước cuộn theo trang thay vì cuộn riêng). */
+.app {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr) 7px var(--preview-w, 380px);
+    grid-template-rows: minmax(0, 1fr);
+    height: calc(100dvh - 64px);
+    overflow: hidden
+}
+
+.app > * {
+    min-height: 0
+}
+
+/* Thanh kéo đổi độ rộng cột xem trước */
+.split {
+    cursor: col-resize;
+    background: var(--panel);
+    border-left: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    position: relative;
+    touch-action: none;
+    outline: none
+}
+
+.split::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 3px;
+    height: 44px;
+    border-radius: 2px;
+    background: var(--line2);
+    transform: translate(-50%, -50%);
+    transition: background .15s
+}
+
+.split:hover::after,
+.split:focus-visible::after,
+.split.drag::after {
+    background: var(--acc)
+}
+
+.split.drag {
+    background: var(--drag)
+}
+
+body.resizing {
+    cursor: col-resize;
+    user-select: none
+}
+
+body.resizing iframe,
+body.resizing main {
+    pointer-events: none
+}
+
+/* Nút chọn 2–3 lựa chọn (ngôn ngữ, chế độ ảnh nền) */
+.seg {
+    display: flex;
+    gap: 3px;
+    padding: 3px;
+    background: var(--field);
+    border: 1px solid var(--line);
+    border-radius: 9px
+}
+
+.seg button {
+    flex: 1;
+    border: 0;
+    background: transparent;
+    color: var(--mut);
+    padding: 6px 10px;
+    border-radius: 7px;
+    font-weight: 600;
+    font-size: 13px;
+    white-space: nowrap
+}
+
+.seg button:hover {
+    color: var(--txt)
+}
+
+.seg button.on {
+    background: var(--acc);
+    color: var(--acc-ink)
+}
+
+.seg.sm button {
+    padding: 4px 9px;
+    font-size: 12px;
+    letter-spacing: .04em
+}
+
+#bgMode {
+    margin-bottom: 4px
+}
+
+@media(max-width:860px) {
+    header {
+        padding: 0 14px
+    }
+
+    .btn .lbl-long {
+        display: none
+    }
+
+    .btn .lbl-short {
+        display: inline
+    }
+}
+
+@media(max-width:560px) {
+    h1 {
+        display: none
+    }
+
+    .hbtns {
+        gap: 6px
+    }
+}
+
+.sec {
+    border-bottom: 1px solid var(--line);
+    padding: 14px 0
+}
+
+.sec:last-child {
+    border-bottom: 0
+}
+
+.sec h2 {
+    font-size: 12px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--mut);
+    margin: 0 0 10px;
+    font-weight: 700
+}
+
+label.f {
+    display: block;
+    font-size: 13px;
+    color: var(--txt2);
+    font-weight: 600;
+    margin: 10px 0 5px
+}
+
+input[type=text],
+input[type=url],
+textarea,
+select {
+    width: 100%;
+    background: var(--field);
+    border: 1px solid var(--line);
+    color: var(--txt);
+    border-radius: 8px;
+    padding: 9px 11px;
+    font: inherit;
+    font-size: 14px;
+    outline: none
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--acc)
+}
+
+/* Ô chọn: tự vẽ mũi tên ▾ (2 dải gradient chéo) thay cho mũi tên của trình duyệt — mũi tên mặc định
+   (nhất là trên macOS) nằm sát viền phải và không chỉnh được khoảng cách. Màu theo --mut nên đúng cả nền tối. */
+select {
+    -webkit-appearance: none;
+    appearance: none;
+    padding-right: 36px;
+    background-image:
+        linear-gradient(45deg, transparent 50%, var(--mut) 50%),
+        linear-gradient(135deg, var(--mut) 50%, transparent 50%);
+    background-position:
+        calc(100% - 19px) 50%,
+        calc(100% - 14px) 50%;
+    background-size: 5px 5px;
+    background-repeat: no-repeat;
+    text-overflow: ellipsis;
+    cursor: pointer
+}
+
+select:focus {
+    background-image:
+        linear-gradient(45deg, transparent 50%, var(--acc) 50%),
+        linear-gradient(135deg, var(--acc) 50%, transparent 50%)
+}
+
+select:disabled {
+    cursor: default;
+    opacity: .6
+}
+
+select option {
+    background: var(--field);
+    color: var(--txt)
+}
+
+textarea {
+    min-height: 300px;
+    resize: vertical;
+    line-height: 1.6
+}
+
+textarea.short {
+    min-height: 160px
+}
+
+textarea.tl {
+    min-height: 0;
+    resize: none;
+    overflow: hidden;
+    line-height: 1.45
+}
+
+.row:has(> .hint) {
+    flex-wrap: wrap;
+    row-gap: 0
+}
+
+.row {
+    display: flex;
+    gap: 10px
+}
+
+.row>* {
+    flex: 1;
+    min-width: 0
+}
+
+.hint {
+    font-size: 12.5px;
+    color: var(--mut);
+    margin: 6px 0 0;
+    line-height: 1.5
+}
+
+.hint b {
+    color: var(--txt2);
+    font-weight: 600
+}
+
+.hint .lnk {
+    color: var(--acc-txt)
+}
+
+.opt {
+    color: var(--mut);
+    font-weight: 500
+}
+
+.checks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 12px;
+    margin-top: 6px
+}
+
+.chk {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: var(--txt3);
+    cursor: pointer;
+    user-select: none
+}
+
+.chk input {
+    accent-color: var(--acc);
+    width: 16px;
+    height: 16px
+}
+
+input[type=range] {
+    width: 100%;
+    accent-color: var(--acc)
+}
+
+.themes {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap
+}
+
+.theme {
+    width: 46px;
+    height: 30px;
+    border-radius: 7px;
+    border: 2px solid transparent;
+    outline: 1px solid var(--line);
+    padding: 0;
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    font-weight: 800
+}
+
+.theme.on {
+    border-color: var(--acc)
+}
+
+.colors {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 10px
+}
+
+.colors label {
+    font-size: 12px;
+    line-height: 1.3;
+    color: var(--mut);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 4px;
+    min-width: 0
+}
+
+.presets {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+    gap: 7px
+}
+
+.preset {
+    aspect-ratio: 16/9;
+    border-radius: 7px;
+    border: 2px solid transparent;
+    outline: 1px solid var(--line);
+    padding: 0;
+    background: #000 center/cover no-repeat
+}
+
+.preset:hover {
+    outline-color: var(--line2)
+}
+
+.preset.on {
+    border-color: var(--acc)
+}
+
+input[type=color] {
+    width: 100%;
+    height: 32px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--field);
+    padding: 2px
+}
+
+.file {
+    display: flex;
+    gap: 8px;
+    align-items: center
+}
+
+.file input {
+    font-size: 12.5px;
+    color: var(--mut);
+    flex: 1;
+    min-width: 0
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+    gap: 14px
+}
+
+.thumb {
+    position: relative;
+    border-radius: 9px;
+    overflow: hidden;
+    cursor: pointer;
+    outline: 1px solid var(--line);
+    background: #000
+}
+
+.thumb:hover {
+    outline: 2px solid var(--acc)
+}
+
+.thumb .num {
+    position: absolute;
+    left: 7px;
+    top: 7px;
+    background: rgba(0, 0, 0, .62);
+    color: #fff;
+    font: 600 11px/1 'Be Vietnam Pro', sans-serif;
+    padding: 4px 7px;
+    border-radius: 10px;
+    z-index: 2
+}
+
+.thumb::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--sc, transparent);
+    z-index: 2
+}
+
+.thumb .tag {
+    position: absolute;
+    right: 7px;
+    bottom: 7px;
+    background: var(--sc, rgba(0, 0, 0, .62));
+    color: var(--sct, #ddd);
+    font: 600 10.5px/1 'Be Vietnam Pro', sans-serif;
+    padding: 4px 7px;
+    border-radius: 10px;
+    z-index: 2;
+    letter-spacing: .03em
+}
+
+.preset[data-badge]::after {
+    content: attr(data-badge);
+    display: block;
+    width: max-content;
+    margin: 3px 3px 0 auto;
+    font: 700 9px/1 'Be Vietnam Pro', sans-serif;
+    background: rgba(0, 0, 0, .7);
+    color: #fff;
+    padding: 2px 4px;
+    border-radius: 4px
+}
+
+.empty {
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    padding: 48px 20px;
+    text-align: center;
+    color: var(--mut)
+}
+
+.empty b {
+    display: block;
+    color: var(--txt);
+    font-size: 16px;
+    margin-bottom: 6px
+}
+
+/* Slide */
+.slide {
+    container-type: inline-size;
+    aspect-ratio: 16/9;
+    position: relative;
+    overflow: hidden;
+    background: #000;
+    color: var(--fg);
+    font-family: var(--font), sans-serif;
+    font-weight: var(--weight);
+    width: 100%
+}
+
+.slide.blank {
+    background: #000
+}
+
+.slide .box {
+    position: absolute;
+    left: 7%;
+    right: 7%;
+    top: 8%;
+    bottom: 8%;
+    display: flex;
+    align-items: center;
+    justify-content: center
+}
+
+.slide .box.align-bottom {
+    align-items: flex-end
+}
+
+.slide .box.align-top {
+    align-items: flex-start
+}
+
+.slide .sl {
+    position: absolute;
+    left: 7%;
+    right: 7%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 2.6cqw;
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    white-space: nowrap
+}
+
+.slide .dv {
+    position: absolute;
+    left: 12.5%;
+    right: 12.5%;
+    height: max(1px, .16cqw);
+    background: var(--fg);
+    opacity: .55;
+    transform: translateY(-50%)
+}
+
+.slide .t {
+    width: 100%;
+    text-align: center;
+    line-height: 1.28;
+    text-transform: var(--tt);
+    overflow-wrap: normal;
+    word-break: normal
+}
+
+.slide .t .ln {
+    display: block;
+    text-wrap: balance
+}
+
+.slide .t .ph {
+    display: inline-block;
+    text-wrap: balance
+}
+
+/* Giữ mỗi câu 1 dòng: đặt cả trên .ph vì "text-wrap: balance" của .ph ghi đè nowrap kế thừa
+   (thumbnail nhỏ làm tròn cỡ chữ → chữ rộng hơn chút → bị xuống dòng dù lúc đo ở 1280px vẫn vừa) */
+.slide .t.nw .ln,
+.slide .t.nw .ph {
+    white-space: nowrap
+}
+
+.slide .t .sub {
+    display: block;
+    font-size: .45em;
+    font-weight: 500;
+    opacity: .82;
+    margin-top: .7em;
+    letter-spacing: .02em
+}
+
+#meas {
+    position: absolute;
+    left: -20000px;
+    top: 0;
+    width: 1280px;
+    visibility: hidden;
+    pointer-events: none
+}
+
+/* Presenter */
+#ov {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none
+}
+
+#ov[hidden] {
+    display: none
+}
+
+#stage {
+    width: min(100vw, calc(100dvh * 16 / 9));
+    position: relative
+}
+
+#stageVideo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #000
+}
+
+#blackout {
+    position: absolute;
+    inset: 0;
+    background: #000;
+    display: none;
+    z-index: 3
+}
+
+#ov.black #blackout {
+    display: block
+}
+
+.hud {
+    position: absolute;
+    z-index: 5;
+    opacity: 0;
+    transition: opacity .25s;
+    display: flex;
+    gap: 8px;
+    align-items: center
+}
+
+#ov.hud-on .hud {
+    opacity: 1
+}
+
+.hud.tl {
+    left: 14px;
+    bottom: 14px
+}
+
+.hud.tr {
+    right: 14px;
+    top: 14px
+}
+
+.hud button {
+    background: rgba(30, 30, 34, .8);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, .15);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    backdrop-filter: blur(6px)
+}
+
+.hud .ctr {
+    background: rgba(30, 30, 34, .8);
+    color: #fff;
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 13px;
+    font-weight: 600
+}
+
+.hud .keys {
+    color: rgba(255, 255, 255, .55);
+    font-size: 12px;
+    margin-left: 6px
+}
+
+@media(max-width:700px) {
+    .hud .keys {
+        display: none
+    }
+}
+
+#toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--toast);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    opacity: 0;
+    transition: .25s;
+    z-index: 60;
+    pointer-events: none;
+    max-width: 90vw
+}
+
+#toast.on {
+    opacity: 1;
+    transform: translateX(-50%)
+}
+
+/* Cỡ chữ cố định (px): ô nhập px + cảnh báo chữ sắp tràn khung */
+.pxrow {
+    display: flex;
+    align-items: center;
+    gap: 10px
+}
+
+.pxrow input[type=range] {
+    flex: 1;
+    min-width: 0
+}
+
+.pxrow input[type=number] {
+    width: 74px;
+    flex: none;
+    background: var(--field);
+    border: 1px solid var(--line);
+    color: var(--txt);
+    border-radius: 8px;
+    padding: 6px 8px;
+    font: inherit;
+    font-size: 14px
+}
+
+.fitwarn {
+    margin: 8px 0 0;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    background: rgba(245, 158, 11, .14);
+    color: var(--txt);
+    border: 1px solid rgba(245, 158, 11, .55)
+}
+
+.fitwarn.over {
+    background: rgba(239, 68, 68, .14);
+    border-color: rgba(239, 68, 68, .6)
+}
+
+.fitsum {
+    font-size: 13px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 10px;
+    background: rgba(245, 158, 11, .18);
+    color: #d97706
+}
+
+.fitsum.over {
+    background: rgba(239, 68, 68, .16);
+    color: #dc2626
+}
+
+.thumb.fit-warn {
+    outline: 2px solid #f59e0b
+}
+
+.thumb.fit-over {
+    outline: 2px solid #ef4444
+}
+
+.thumb .fitbadge {
+    position: absolute;
+    right: 7px;
+    top: 7px;
+    z-index: 2;
+    font: 700 10.5px/1 'Be Vietnam Pro', sans-serif;
+    padding: 4px 7px;
+    border-radius: 10px;
+    background: #f59e0b;
+    color: #1a1a1a
+}
+
+.thumb.fit-over .fitbadge {
+    background: #ef4444;
+    color: #fff
+}
+
+/* Tab "Tải font" */
+.fontsintro {
+    margin: 0 0 14px;
+    max-width: 760px
+}
+
+.fontsbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px
+}
+
+.fontsbar .count {
+    color: var(--mut);
+    font-size: 13.5px;
+    margin-right: auto
+}
+
+.fontlist {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    gap: 12px
+}
+
+.fontcard {
+    display: block;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+    cursor: pointer
+}
+
+.fontcard:hover {
+    border-color: var(--acc)
+}
+
+.fontcard:has(input:checked) {
+    border-color: var(--acc);
+    box-shadow: 0 0 0 1px var(--acc)
+}
+
+.fontcard.builtin {
+    cursor: default
+}
+
+.fontcard.builtin:hover {
+    border-color: var(--line)
+}
+
+.fontcard-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 14px
+}
+
+.fontcard-head input {
+    accent-color: var(--acc)
+}
+
+.fontcard-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 10px;
+    background: var(--acc);
+    color: var(--acc-ink)
+}
+
+.fontcard-note {
+    font-size: 12px;
+    color: var(--mut)
+}
+
+.fontcard-sample {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 10px;
+    font-size: 20px;
+    line-height: 1.3;
+    font-weight: 700;
+    color: var(--txt)
+}
+
+.fontcard-sample span + span {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--txt2)
+}
+
+/* Phần chỉnh sửa hẹp (kéo nhỏ): ô màu chia 2 cột, ô chọn 1 cột để chữ không bị ngắt dòng lộn xộn */
+@container (max-width:340px) {
+    .colors {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 10px
+    }
+
+    .checks {
+        grid-template-columns: 1fr
+    }
+}
+
+/* Flow trong khung bài hát */
+.flowintro {
+    margin: 0 0 14px;
+    max-width: 760px
+}
+
+.flowinput {
+    width: 100%;
+    min-height: 72px;
+    resize: vertical;
+    font-size: 15px
+}
+
+.flowbar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 8px 0 14px
+}
+
+.flowchips {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap
+}
+
+.flowchip {
+    border-left: 4px solid var(--sc, var(--line))
+}
+
+.flowstatus {
+    margin: 16px 0 8px
+}
+
+.flowstatus.bad {
+    color: #ef4444
+}
+
+.flowsteps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 6px
+}
+
+.flowstep {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-size: 14px;
+    min-width: 0
+}
+
+.flowstep.bad {
+    border-color: #ef4444
+}
+
+.flownum {
+    flex: none;
+    width: 22px;
+    color: var(--mut);
+    font-variant-numeric: tabular-nums;
+    text-align: right
+}
+
+.flowtok {
+    flex: none;
+    font-weight: 600
+}
+
+.flowarrow {
+    flex: none;
+    color: var(--mut)
+}
+
+.flowstep .tag {
+    flex: none;
+    background: var(--sc, #c9ced8);
+    color: #141414;
+    font: 600 11px/1 'Be Vietnam Pro', sans-serif;
+    padding: 4px 8px;
+    border-radius: 10px;
+    letter-spacing: .03em
+}
+
+.flowprev {
+    flex: 1;
+    min-width: 0;
+    color: var(--mut);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.flowcount {
+    flex: none;
+    margin-left: auto;
+    color: var(--mut);
+    font-size: 12.5px
+}
+
+.flowmiss {
+    color: #ef4444
+}
+
+/* Tab "Flow": bảng tên đoạn có thể ghi */
+.flowref {
+    margin: 0 0 14px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 14px
+}
+
+.flowref summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px
+}
+
+.flowref .hint {
+    margin: 8px 0 10px
+}
+
+.flowtablewrap {
+    position: relative;
+    overflow-y: auto;
+    overscroll-behavior: contain
+}
+
+.flowtable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px
+}
+
+.flowtable th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--panel);
+    text-align: left;
+    color: var(--mut);
+    font-weight: 600;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--line)
+}
+
+.flowtable td {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+    line-height: 1.9
+}
+
+.flowtable tr:last-child td {
+    border-bottom: none
+}
+
+.flowtable td:first-child {
+    white-space: nowrap
+}
+
+.flowtable .tag {
+    display: inline-block;
+    background: var(--sc, #c9ced8);
+    color: #141414;
+    font: 600 11px/1 'Be Vietnam Pro', sans-serif;
+    padding: 4px 8px;
+    border-radius: 10px;
+    letter-spacing: .03em
+}
+
+.flowtable code {
+    background: var(--field);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 1px 6px;
+    font: 500 12.5px/1.4 'Be Vietnam Pro', sans-serif;
+    white-space: nowrap
+}
+
+/* Tab "Flow" — gộp nhiều bài: nút chèn nhanh theo từng bài, nhãn bài trong danh sách bước */
+.flowchips.bysong {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px
+}
+
+.flowsongrow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap
+}
+
+.flowsongname {
+    flex: none;
+    min-width: 110px;
+    font-weight: 600;
+    font-size: 13.5px
+}
+
+.flowsong {
+    flex: none;
+    padding: 3px 8px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    color: var(--mut);
+    font-size: 12px;
+    white-space: nowrap
+}
+
+.flowstep.warn {
+    border-color: #f59e0b
+}
+
+.flowwarn {
+    flex: none;
+    color: #d97706;
+    font-size: 12.5px
+}
+
+.flowchips.bysong > .flowchip {
+    align-self: flex-start
+}
+
+
+/* ================= Bố cục 3 cột ================= */
+
+/* Trái: thanh điều hướng dọc (biểu tượng + chữ) */
+.rail {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 10px;
+    background: var(--panel);
+    border-right: 1px solid var(--line);
+    overflow-y: auto
+}
+
+.rail button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 11px 4px 9px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--mut);
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    position: relative;
+    transition: background .15s, color .15s
+}
+
+.rail button .ico {
+    font-size: 20px;
+    line-height: 1;
+    filter: grayscale(.6);
+    transition: filter .15s
+}
+
+.rail button:hover {
+    background: var(--panel2);
+    color: var(--txt)
+}
+
+.rail button.on {
+    background: var(--acc-soft);
+    color: var(--acc-txt)
+}
+
+.rail button.on .ico,
+.rail button:hover .ico {
+    filter: none
+}
+
+/* Vạch màu bên trái mục đang mở */
+.rail button.on::before {
+    content: '';
+    position: absolute;
+    left: -10px;
+    top: 12px;
+    bottom: 12px;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: var(--acc)
+}
+
+/* Giữa: nội dung của mục đang chọn, cuộn riêng */
+.center {
+    overflow: auto;
+    padding: 20px 28px 48px;
+    min-width: 0
+}
+
+.pane {
+    max-width: 1100px;
+    margin: 0 auto
+}
+
+.pagetitle {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    margin: 4px 0 16px
+}
+
+/* Thẻ (card): khung bài hát, các mục tuỳ chọn, các mục hướng dẫn */
+.card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--card-shadow);
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    container-type: inline-size
+}
+
+.card h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0 0 10px
+}
+
+.card.sec {
+    border-bottom: 1px solid var(--line);
+    padding: 16px 18px 18px;
+    margin-bottom: 0
+}
+
+.card.sec:last-child {
+    border-bottom: 1px solid var(--line)
+}
+
+/* Các mục tuỳ chọn (Chia slide / Chữ / Nền) xếp thành lưới */
+.optgrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 16px;
+    align-items: start
+}
+
+/* ----- Tab bài hát ----- */
+.songtabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 6px;
+    padding: 0 10px;
+    margin-bottom: -1px;
+    position: relative;
+    z-index: 1
+}
+
+.songtab {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 240px;
+    padding: 9px 10px 9px 12px;
+    background: var(--panel2);
+    border: 1px solid var(--line);
+    border-bottom-color: transparent;
+    border-radius: 11px 11px 0 0;
+    color: var(--mut);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    touch-action: none;
+    outline: none;
+    transition: background .15s, color .15s
+}
+
+.songtab:hover {
+    color: var(--txt)
+}
+
+.songtab:focus-visible {
+    box-shadow: 0 0 0 2px var(--acc)
+}
+
+.songtab.on {
+    background: var(--panel);
+    color: var(--txt);
+    border-color: var(--line);
+    border-bottom-color: var(--panel);
+    box-shadow: inset 0 3px 0 var(--acc)
+}
+
+.songtab .songnum {
+    flex: none;
+    display: grid;
+    place-items: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 10px;
+    background: var(--line);
+    color: var(--txt2);
+    font-size: 11px;
+    font-weight: 700
+}
+
+.songtab.on .songnum {
+    background: var(--acc);
+    color: var(--acc-ink)
+}
+
+.songname {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.songflow {
+    flex: none;
+    font-size: 12px
+}
+
+.songx {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--mut);
+    font-size: 15px;
+    line-height: 1
+}
+
+.songx:hover {
+    background: rgba(239, 68, 68, .16);
+    color: #ef4444
+}
+
+/* Đang kéo đổi thứ tự */
+.songtabs.sorting .songtab {
+    cursor: grabbing
+}
+
+.songtab.dragging {
+    background: var(--acc-soft);
+    border-color: var(--acc);
+    border-style: dashed;
+    color: var(--txt);
+    opacity: .9
+}
+
+.songadd {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+    margin-left: 4px;
+    padding: 6px 12px;
+    border: 1px dashed var(--line2);
+    border-radius: 9px;
+    background: transparent;
+    color: var(--mut);
+    font-size: 13px;
+    font-weight: 600
+}
+
+.songadd span {
+    font-size: 16px;
+    line-height: 1
+}
+
+.songadd:hover {
+    border-color: var(--acc);
+    color: var(--acc-txt)
+}
+
+/* Khung bài hát: ô tên, lời 2 cột, flow */
+.songcard {
+    container-name: songcard;
+    border-top-left-radius: 4px;
+    padding-top: 12px
+}
+
+.songfields {
+    display: grid;
+    grid-template-columns: 1fr 1fr minmax(160px, .7fr);
+    gap: 12px
+}
+
+.lyr-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 4px
+}
+
+.lyr-cols textarea {
+    min-height: 320px
+}
+
+@container (max-width:640px) {
+    .songfields,
+    .lyr-cols {
+        grid-template-columns: 1fr
+    }
+
+    .lyr-cols textarea {
+        min-height: 220px
+    }
+}
+
+.flowblock {
+    margin-top: 16px;
+    padding-top: 6px;
+    border-top: 1px solid var(--line)
+}
+
+.flowhead {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px
+}
+
+/* (chữ "(thứ tự hát…)" giữ kiểu .opt, không đậm như nhãn công tắc) */
+.flowhead .switch .opt {
+    font-weight: 500;
+    color: var(--mut)
+}
+
+.flowhead {
+    align-items: center
+}
+
+.flowblock.off {
+    padding-bottom: 0
+}
+
+.flowhead .lnk {
+    color: var(--acc-txt);
+    font-size: 12.5px;
+    font-weight: 600
+}
+
+.flowblock .flowinput {
+    min-height: 56px
+}
+
+.flowblock .flowbar {
+    align-items: flex-start;
+    justify-content: space-between;
+    margin: 10px 0 4px
+}
+
+.flowbtns {
+    display: flex;
+    gap: 6px;
+    flex: none
+}
+
+.btn.ghost {
+    background: transparent
+}
+
+.btn.ghost:hover {
+    background: var(--panel2)
+}
+
+/* ----- Phải: xem trước (khung tách khỏi mép phải cửa sổ) ----- */
+.preview {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: 12px 12px 12px 0;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--card-shadow);
+    overflow: hidden
+}
+
+.previewhead {
+    flex: none;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px
+}
+
+.previewinfo {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+    color: var(--mut);
+    font-size: 12.5px
+}
+
+.previewbody {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 14px 16px 24px
+}
+
+/* Cột phải: slide xếp từ trên xuống */
+.preview .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px
+}
+
+/* Dòng tên bài ngăn giữa các bài (bấm để mở bài đó) */
+.songsep {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    color: var(--txt2);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer
+}
+
+.songsep:first-child {
+    margin-top: 0
+}
+
+.songsep::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line)
+}
+
+.songsep .songnum {
+    display: grid;
+    place-items: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 10px;
+    background: var(--acc);
+    color: var(--acc-ink);
+    font-size: 11px
+}
+
+/* Mục "Slides": ẩn phần giữa, vùng xem trước mở rộng ra giữa dạng lưới */
+.app.slidesview .center,
+.app.slidesview .split {
+    display: none
+}
+
+.app.slidesview .preview {
+    grid-column: 2 / -1;
+    margin: 12px;
+    border: 0;
+    box-shadow: none;
+    background: var(--ui-bg)
+}
+
+.app.slidesview .previewhead {
+    padding: 18px 28px 14px;
+    font-size: 16px
+}
+
+.app.slidesview .previewbody {
+    padding: 18px 28px 40px
+}
+
+.app.slidesview .preview .grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+    gap: 14px
+}
+
+/* ----- Hướng dẫn ----- */
+.help .hint {
+    font-size: 13.5px;
+    line-height: 1.65
+}
+
+.help .hint p {
+    margin: 0 0 8px
+}
+
+.help .flowref {
+    margin-top: 12px
+}
+
+.help .flowintro {
+    max-width: none
+}
+
+/* ----- Màn hình hẹp ----- */
+@media(max-width:1100px) {
+    .app {
+        grid-template-columns: 76px minmax(0, 1fr) 7px var(--preview-w, 300px)
+    }
+
+    .center {
+        padding: 16px 16px 40px
+    }
+}
+
+/* Điện thoại: điều hướng thành thanh ngang, nội dung rồi xem trước xếp dọc */
+@media(max-width:860px) {
+    .app {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: none;
+        height: auto;
+        overflow: visible
+    }
+
+    .rail {
+        flex-direction: row;
+        justify-content: space-around;
+        padding: 6px;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        position: sticky;
+        top: 0;
+        z-index: 10
+    }
+
+    .rail button {
+        flex: 1
+    }
+
+    .rail button.on::before {
+        display: none
+    }
+
+    .rail button .lbl {
+        white-space: nowrap
+    }
+
+    .split {
+        display: none
+    }
+
+    .center {
+        overflow: visible
+    }
+
+    .preview {
+        margin: 12px
+    }
+
+    .previewbody {
+        max-height: 80dvh
+    }
+
+    .app.slidesview .preview {
+        grid-column: auto
+    }
+
+    .app.slidesview .previewbody {
+        max-height: none
+    }
+}
+
+
+/* ----- Khung bài: tab "Nội dung slide" / "Thuộc tính slide" ----- */
+.subtabs {
+    display: inline-flex;
+    margin-bottom: 14px
+}
+
+.subtabs button {
+    flex: none;
+    padding: 7px 16px;
+    font-size: 13.5px
+}
+
+/* Thuộc tính slide: các thẻ tuỳ chọn nằm trong khung bài → nền phụ, không đổ bóng */
+.propsbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px
+}
+
+.propsbar .hint {
+    margin: 0
+}
+
+#songProps .card {
+    background: var(--panel2);
+    box-shadow: none
+}
+
+/* Thuộc tính slide: 2 cột — trái: Chia slide + Chữ, phải: Nền (thẻ cao nhất) → không còn khoảng trống
+   giữa các thẻ như khi xếp theo hàng. Khung hẹp: 1 cột. */
+#songProps .optgrid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+        "split bg"
+        "text bg"
+        "anim anim";
+    grid-template-rows: auto 1fr auto
+}
+
+#songProps .sec-split {
+    grid-area: split
+}
+
+#songProps .sec-text {
+    grid-area: text
+}
+
+#songProps .sec-anim {
+    grid-area: anim
+}
+
+#songProps .sec-bg {
+    grid-area: bg;
+    align-self: stretch
+}
+
+@container songcard (max-width: 700px) {
+    #songProps .optgrid {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "split"
+            "text"
+            "bg"
+            "anim";
+        grid-template-rows: none
+    }
+}
+
+/* ----- Song ngữ: công tắc + bố cục 1 ngôn ngữ ----- */
+.lyrhead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 16px 0 -4px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line)
+}
+
+.switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--txt2);
+    cursor: pointer;
+    user-select: none
+}
+
+.switch input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none
+}
+
+.switch .knob {
+    position: relative;
+    flex: none;
+    width: 36px;
+    height: 20px;
+    border-radius: 10px;
+    background: var(--line2);
+    transition: background .15s
+}
+
+.switch .knob::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .3);
+    transition: transform .15s
+}
+
+.switch input:checked + .knob {
+    background: var(--acc)
+}
+
+.switch input:checked + .knob::after {
+    transform: translateX(16px)
+}
+
+.switch input:focus-visible + .knob {
+    box-shadow: 0 0 0 2px var(--acc)
+}
+
+#songContent.mono .lyr-cols {
+    grid-template-columns: minmax(0, 1fr)
+}
+
+#songContent.mono .songfields {
+    grid-template-columns: 1fr minmax(160px, .6fr)
+}
+
+/* Flow nằm giữa tên bài và lời: bỏ vạch ngăn phía trên của khối flow (đã có khoảng cách) */
+#songContent .flowblock {
+    margin-top: 14px;
+    padding-top: 2px;
+    border-top: 0
+}
+
+/* Phần soạn flow (hiện khi bật "Dùng flow") cách công tắc một chút */
+#flowBody {
+    margin-top: 6px
+}
+
+/* Nút "Xoá hợp âm" + kết quả / hoàn tác (bên trái công tắc Song ngữ) */
+.chordtool {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap
+}
+
+.chordtool .hint {
+    margin: 0
+}
+
+/* Bảng "Màu chữ từng đoạn" (hiện khi bật "Tô màu lời theo đoạn") */
+.seccolors {
+    margin-top: 10px;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 9px
+}
+
+.seccolors-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap
+}
+
+.seccolors-head .f {
+    margin: 0
+}
+
+.seccolors-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 8px
+}
+
+.seccolor {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    line-height: 1.3;
+    color: var(--mut);
+    min-width: 0;
+    cursor: pointer
+}
+
+.seccolor-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+/* Ô đã đổi màu: tên đậm + dấu chấm */
+.seccolor.custom .seccolor-name {
+    color: var(--txt);
+    font-weight: 600
+}
+
+.seccolor.custom .seccolor-name::after {
+    content: " •";
+    color: var(--acc)
+}
+
+.seccolors .hint {
+    margin: 8px 0 0
+}
+
+/* Tuỳ chọn slide tựa đề (cỡ chữ, màu riêng) ở cuối thẻ "Chữ" */
+.titleopts {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line)
+}
+
+.titleopts .colors {
+    grid-template-columns: repeat(2, 1fr)
+}
