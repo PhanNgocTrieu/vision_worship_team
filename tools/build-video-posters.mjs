@@ -10,29 +10,29 @@
 // Chạy: node tools/build-video-posters.mjs           (chỉ tạo poster còn thiếu)
 //       node tools/build-video-posters.mjs --force   (tạo lại tất cả)
 // Sau đó chạy python3 tools/build-backgrounds.py để nhúng poster vào js/preset-backgrounds.js.
-import { chromium } from 'playwright';
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { chromium } from "playwright";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'public', 'slide-maker');
-const videoDir = path.join(root, 'assets', 'mp4');
-const posterDir = path.join(videoDir, 'posters');
-const VIDEO_EXTENSIONS = ['.mp4', '.webm'];
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "public", "slide-maker");
+const videoDir = path.join(root, "assets", "mp4");
+const posterDir = path.join(videoDir, "posters");
+const VIDEO_EXTENSIONS = [".mp4", ".webm"];
 const POSTER_WIDTH = 1280;
 const POSTER_HEIGHT = 720;
 const FRAME_TIME_SECONDS = 1;
-const ORIGIN = 'http://posters.local';
+const ORIGIN = "http://posters.local";
 
-const force = process.argv.includes('--force');
+const force = process.argv.includes("--force");
 
 if (!existsSync(videoDir)) {
-    console.log('Không có thư mục assets/mp4 — bỏ qua.');
+    console.log("Không có thư mục assets/mp4 — bỏ qua.");
     process.exit(0);
 }
 mkdirSync(posterDir, { recursive: true });
 
-const posterPath = (video) => path.join(posterDir, path.parse(video).name + '.jpg');
+const posterPath = (video) => path.join(posterDir, path.parse(video).name + ".jpg");
 const videos = readdirSync(videoDir)
     .filter((name) => VIDEO_EXTENSIONS.includes(path.extname(name).toLowerCase()))
     .sort();
@@ -48,8 +48,8 @@ const page = await browser.newPage();
 // Trang trống + file video lấy thẳng từ ổ đĩa, cùng một origin http
 await page.route(`${ORIGIN}/**`, (route) => {
     const name = decodeURIComponent(new URL(route.request().url()).pathname.slice(1));
-    if (!name) return route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>posters</title>' });
-    const type = name.endsWith('.webm') ? 'video/webm' : 'video/mp4';
+    if (!name) return route.fulfill({ contentType: "text/html", body: "<!doctype html><title>posters</title>" });
+    const type = name.endsWith(".webm") ? "video/webm" : "video/mp4";
     return route.fulfill({ contentType: type, body: readFileSync(path.join(videoDir, name)) });
 });
 await page.goto(`${ORIGIN}/`);
@@ -57,26 +57,38 @@ await page.goto(`${ORIGIN}/`);
 let failed = 0;
 for (const video of todo) {
     const result = await page.evaluate(
-        ({ src, width, height, time }) => new Promise((resolve) => {
-            const el = document.createElement('video');
-            el.muted = true;
-            el.preload = 'auto';
-            el.onloadeddata = () => { el.currentTime = Math.min(time, (el.duration || time) / 2); };
-            el.onseeked = () => {
-                // Phủ kín khung 16:9 (giống background-size: cover)
-                const canvas = document.createElement('canvas');
-                canvas.width = width;
-                canvas.height = height;
-                const scale = Math.max(width / el.videoWidth, height / el.videoHeight);
-                const w = el.videoWidth * scale;
-                const h = el.videoHeight * scale;
-                canvas.getContext('2d').drawImage(el, (width - w) / 2, (height - h) / 2, w, h);
-                resolve({ jpeg: canvas.toDataURL('image/jpeg', 0.85), size: `${el.videoWidth}×${el.videoHeight}`, duration: el.duration });
-            };
-            el.onerror = () => resolve({ error: `không giải mã được (mã lỗi ${el.error && el.error.code})` });
-            el.src = src;
-        }),
-        { src: `${ORIGIN}/${encodeURIComponent(video)}`, width: POSTER_WIDTH, height: POSTER_HEIGHT, time: FRAME_TIME_SECONDS },
+        ({ src, width, height, time }) =>
+            new Promise((resolve) => {
+                const el = document.createElement("video");
+                el.muted = true;
+                el.preload = "auto";
+                el.onloadeddata = () => {
+                    el.currentTime = Math.min(time, (el.duration || time) / 2);
+                };
+                el.onseeked = () => {
+                    // Phủ kín khung 16:9 (giống background-size: cover)
+                    const canvas = document.createElement("canvas");
+                    canvas.width = width;
+                    canvas.height = height;
+                    const scale = Math.max(width / el.videoWidth, height / el.videoHeight);
+                    const w = el.videoWidth * scale;
+                    const h = el.videoHeight * scale;
+                    canvas.getContext("2d").drawImage(el, (width - w) / 2, (height - h) / 2, w, h);
+                    resolve({
+                        jpeg: canvas.toDataURL("image/jpeg", 0.85),
+                        size: `${el.videoWidth}×${el.videoHeight}`,
+                        duration: el.duration,
+                    });
+                };
+                el.onerror = () => resolve({ error: `không giải mã được (mã lỗi ${el.error && el.error.code})` });
+                el.src = src;
+            }),
+        {
+            src: `${ORIGIN}/${encodeURIComponent(video)}`,
+            width: POSTER_WIDTH,
+            height: POSTER_HEIGHT,
+            time: FRAME_TIME_SECONDS,
+        },
     );
 
     if (result.error) {
@@ -84,7 +96,7 @@ for (const video of todo) {
         console.log(`  ✗ ${video}: ${result.error}`);
         continue;
     }
-    writeFileSync(posterPath(video), Buffer.from(result.jpeg.split(',')[1], 'base64'));
+    writeFileSync(posterPath(video), Buffer.from(result.jpeg.split(",")[1], "base64"));
     console.log(`  ${video}: ${result.size}, ${result.duration.toFixed(1)}s → posters/${path.parse(video).name}.jpg`);
 }
 

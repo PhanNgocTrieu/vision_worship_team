@@ -1,0 +1,15 @@
+node_modules
+.next
+out
+coverage
+next-env.d.ts
+pnpm-lock.yaml
+
+# Generated
+data/song_list_*.json
+public/slide-maker/js/preset-backgrounds.js
+
+# Team documents, not code
+_wst_docs
+
+.claude

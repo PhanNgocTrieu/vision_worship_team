@@ -26,9 +26,9 @@ let uploadCount = 0;
 
 const isGifDataUri = (src) => /^data:image\/gif/i.test(src);
 /** Nền chuyển động (GIF hoặc video) → thuộc chế độ "Động". */
-const isAnimatedKind = (kind) => kind === 'gif' || kind === 'video';
+const isAnimatedKind = (kind) => kind === "gif" || kind === "video";
 
-function registerImage(id, src, kind = isGifDataUri(src) ? 'gif' : 'image', poster = null) {
+function registerImage(id, src, kind = isGifDataUri(src) ? "gif" : "image", poster = null) {
     if (!IMAGES.has(id)) IMAGES.set(id, { kind, src, poster });
     return IMAGES.get(id);
 }
@@ -37,8 +37,8 @@ function registerImage(id, src, kind = isGifDataUri(src) ? 'gif' : 'image', post
         Trả về Promise<HTMLImageElement | null>. */
 function loadImage(id) {
     const entry = IMAGES.get(id);
-    if (!entry) return Promise.reject(new Error('no image'));
-    if (entry.kind === 'video' && !entry.poster) {
+    if (!entry) return Promise.reject(new Error("no image"));
+    if (entry.kind === "video" && !entry.poster) {
         entry.element = null;
         return Promise.resolve(null);
     }
@@ -50,23 +50,24 @@ function loadImage(id) {
                 resolve(img);
             };
             img.onerror = reject;
-            img.src = entry.kind === 'video' ? entry.poster : entry.src;
+            img.src = entry.kind === "video" ? entry.poster : entry.src;
         });
         entry.loading.catch(() => {}); // lỗi do người gọi xử lý; tránh cảnh báo "unhandled rejection"
     }
     return entry.loading;
 }
 
-const readAsDataUrl = (blob) => new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(reader.result);
-    reader.onerror = reject;
-    reader.readAsDataURL(blob);
-});
+const readAsDataUrl = (blob) =>
+    new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+    });
 
 /** Thêm ảnh / GIF người dùng tải lên / dán vào kho. Trả về id; ảnh hỏng thì báo lỗi. */
 async function addUploadedImage(blob) {
-    const id = 'u' + ++uploadCount;
+    const id = "u" + ++uploadCount;
     registerImage(id, await readAsDataUrl(blob));
     try {
         await loadImage(id);
@@ -88,8 +89,8 @@ async function addUploadedVideo(file) {
         URL.revokeObjectURL(src);
         throw err;
     }
-    const id = 'u' + ++uploadCount;
-    registerImage(id, src, 'video', poster);
+    const id = "u" + ++uploadCount;
+    registerImage(id, src, "video", poster);
     await loadImage(id).catch(() => {});
     return id;
 }
@@ -98,25 +99,27 @@ async function addUploadedVideo(file) {
         Video đọc được nhưng không chụp được (canvas bị chặn) → poster null, vẫn dùng được. */
 function captureVideoFrame(src, timeSeconds = 1) {
     return new Promise((resolve, reject) => {
-        const video = document.createElement('video');
+        const video = document.createElement("video");
         video.muted = true;
-        video.preload = 'auto';
-        video.onloadeddata = () => { video.currentTime = Math.min(timeSeconds, (video.duration || timeSeconds) / 2); };
+        video.preload = "auto";
+        video.onloadeddata = () => {
+            video.currentTime = Math.min(timeSeconds, (video.duration || timeSeconds) / 2);
+        };
         video.onseeked = () => {
-            const canvas = document.createElement('canvas');
+            const canvas = document.createElement("canvas");
             canvas.width = 1280;
             canvas.height = 720;
             const scale = Math.max(1280 / video.videoWidth, 720 / video.videoHeight);
             const w = video.videoWidth * scale;
             const h = video.videoHeight * scale;
             try {
-                canvas.getContext('2d').drawImage(video, (1280 - w) / 2, (720 - h) / 2, w, h);
-                resolve(canvas.toDataURL('image/jpeg', 0.85));
+                canvas.getContext("2d").drawImage(video, (1280 - w) / 2, (720 - h) / 2, w, h);
+                resolve(canvas.toDataURL("image/jpeg", 0.85));
             } catch (err) {
                 resolve(null);
             }
         };
-        video.onerror = () => reject(new Error('video decode failed'));
+        video.onerror = () => reject(new Error("video decode failed"));
         video.src = src;
     });
 }
@@ -129,7 +132,7 @@ const BG_HEIGHT = 1080;
 /** key → background đã vẽ (cùng tuỳ chọn thì dùng lại, không vẽ lại). */
 const backgroundCache = new Map();
 let backgroundCount = 0;
-let backgroundCssKey = '';
+let backgroundCssKey = "";
 
 /** Độ sáng 0..1 của màu '#rrggbb'. */
 function luminance(hex) {
@@ -158,23 +161,23 @@ function drawImageCover(ctx, img) {
  */
 function getBackground(spec) {
     const image = spec.imageId && IMAGES.get(spec.imageId);
-    const isVideo = !!(image && image.kind === 'video');
-    const hasImage = !!(image && image.element);        // có ảnh để vẽ (ảnh, GIF, poster video)
-    const hasMedia = hasImage || isVideo;               // có ảnh hoặc video nằm trên màu nền
+    const isVideo = !!(image && image.kind === "video");
+    const hasImage = !!(image && image.element); // có ảnh để vẽ (ảnh, GIF, poster video)
+    const hasMedia = hasImage || isVideo; // có ảnh hoặc video nằm trên màu nền
 
     const key = [
         spec.bgColor,
-        spec.gradient ? spec.bgColor2 : '',
-        hasMedia ? spec.imageId : '',
-        hasMedia ? spec.dim : '',
-    ].join('|');
+        spec.gradient ? spec.bgColor2 : "",
+        hasMedia ? spec.imageId : "",
+        hasMedia ? spec.dim : "",
+    ].join("|");
     const cached = backgroundCache.get(key);
     if (cached) return cached;
 
-    const canvas = document.createElement('canvas');
+    const canvas = document.createElement("canvas");
     canvas.width = BG_WIDTH;
     canvas.height = BG_HEIGHT;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext("2d");
 
     // 1. Màu nền (một màu hoặc chuyển màu chéo)
     if (spec.gradient) {
@@ -188,7 +191,7 @@ function getBackground(spec) {
     ctx.fillRect(0, 0, BG_WIDTH, BG_HEIGHT);
 
     // 2. Ảnh tĩnh / poster video + lớp làm tối (GIF không vẽ ở đây — xem backgroundCssRule)
-    if (hasImage && image.kind !== 'gif') {
+    if (hasImage && image.kind !== "gif") {
         drawImageCover(ctx, image.element);
         ctx.fillStyle = `rgba(0,0,0,${spec.dim / 100})`;
         ctx.fillRect(0, 0, BG_WIDTH, BG_HEIGHT);
@@ -200,13 +203,13 @@ function getBackground(spec) {
 
     const background = {
         key,
-        className: 'bg' + ++backgroundCount,
-        jpeg: canvas.toDataURL('image/jpeg', 0.88),
-        gif: hasImage && image.kind === 'gif' ? image.src : null,
+        className: "bg" + ++backgroundCount,
+        jpeg: canvas.toDataURL("image/jpeg", 0.88),
+        gif: hasImage && image.kind === "gif" ? image.src : null,
         gifWidth: hasImage ? image.element.naturalWidth : 0,
         gifHeight: hasImage ? image.element.naturalHeight : 0,
         video: isVideo ? image.src : null,
-        imageId: hasMedia ? spec.imageId : '', // (để đọc file video khi xuất .pptx)
+        imageId: hasMedia ? spec.imageId : "", // (để đọc file video khi xuất .pptx)
         dim: hasMedia ? spec.dim : 0,
         // Có ảnh / video và làm tối từ 25% trở lên thì coi là nền tối
         isLight: hasMedia && spec.dim >= 25 ? false : colorLuminance > 0.55,
@@ -226,7 +229,7 @@ function backgroundCssRule(background) {
         layers.push(`url("${background.gif}") center/cover no-repeat`);
     }
     layers.push(`url("${background.jpeg}") center/cover no-repeat #000`);
-    return `.slide.${background.className}{background:${layers.join(',')}}`;
+    return `.slide.${background.className}{background:${layers.join(",")}}`;
 }
 
 /** Mỗi nền là 1 class CSS trong <style id="bgRules">, để data URI (rất dài) chỉ nằm 1 chỗ
@@ -236,8 +239,11 @@ function syncBackgroundCss(usedBackgrounds) {
     for (const [key, background] of backgroundCache) {
         if (!used.has(background)) backgroundCache.delete(key);
     }
-    const cssKey = [...used].map((b) => b.className).sort().join();
+    const cssKey = [...used]
+        .map((b) => b.className)
+        .sort()
+        .join();
     if (cssKey === backgroundCssKey) return;
     backgroundCssKey = cssKey;
-    $('bgRules').textContent = [...used].map(backgroundCssRule).join('\n');
+    $("bgRules").textContent = [...used].map(backgroundCssRule).join("\n");
 }

@@ -14,10 +14,13 @@ Static site for the Vision Worship Team. Usage and data entry: see `README.md`.
 
 - Never store or show lyrics in the song catalog (copyright). Lyrics are only typed by the user into the slide maker and stay in their browser.
 - The site header exists twice: `components/layout/Header.tsx` and `public/slide-maker/index.html`. Change both.
-- The slide maker's `<meta>` CSP pins the inline theme script by hash. If you edit that script, recompute the hash (command in the comment above it).
-- V-Worship styling for the slide maker goes in `css/site.css`; `css/style.css` stays as in the original project.
+- The slide maker's `<meta>` CSP blocks inline scripts; put scripts in `js/`.
+- Format all source with Prettier, tab size 4 (`pnpm format`). Python too: 4 spaces.
+- Library categories and their default view (`list` / `gallery`) are configured in `lib/ui/library-categories.ts`.
+- Colors, header, buttons (`.btn`, `.btn.pri`), `.seg`, `.field`, `.card` and `.pagetitle` live once in `public/ui.css`, used by both the Next.js pages and the slide maker. Reuse them; don't restyle a button locally. Slide maker layout goes in `css/site.css`; `css/style.css` stays as in the original project.
 - Bump `public/slide-maker/js/version.js` on user-visible slide maker changes.
 - Don't read or grep `public/slide-maker/js/preset-backgrounds.js` (generated, 5 MB).
 - The song schema is duplicated in `lib/data/songs.ts` and `scripts/import-excel.mjs`; keep them in sync. Only `slug` and the 3-genre limit are strict; incomplete songs must still load.
 - UI text is Vietnamese and English: `lib/i18n/dictionary.ts` for the site, `js/i18n.js` for the slide maker. Both share the `vwt-lang` localStorage key.
-- Colors: `navy` / `gold` / `cream` from `tailwind.config.ts`.
+- Every page supports light and dark (`data-theme` on `<html>`, localStorage key `lyricSlides.theme`). Use the token colors (`text-txt`, `bg-panel`, `border-line`…) rather than fixed `navy` / `cream` shades.
+- No emoji as icons; use the thin-line SVGs.

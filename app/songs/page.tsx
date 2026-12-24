@@ -5,5 +5,5 @@ import { getAllSongs } from "@/lib/data/songs";
 export const metadata: Metadata = { title: "Bài hát" };
 
 export default function SongsPage() {
-  return <SongsPageContent songs={getAllSongs()} />;
+    return <SongsPageContent songs={getAllSongs()} />;
 }

@@ -1,7 +1,7 @@
 /* Lời bài hát ví dụ cho nút "Xem ví dụ" (có dòng hợp âm và "ĐK" ghi lại để minh hoạ). */
 
-const EXAMPLE_TITLE = 'Bài hát ví dụ';
-const EXAMPLE_TITLE_EN = 'Example Song';
+const EXAMPLE_TITLE = "Bài hát ví dụ";
+const EXAMPLE_TITLE_EN = "Example Song";
 
 const EXAMPLE_LYRICS = `Lời 1:
 Sáng nay con thức dậy giữa ánh bình minh

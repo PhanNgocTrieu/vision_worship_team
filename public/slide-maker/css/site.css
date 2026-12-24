@@ -1,141 +1,264 @@
-/* Ghép Slide maker vào V-Worship: bảng màu navy / gold / cream (tailwind.config.ts) và menu chung.
-   Nạp sau style.css; style.css giữ nguyên như bản lyric-slide-maker gốc. */
+/* Slide maker trong V-Worship. Màu, header, nút, ô nhập dùng chung nằm ở ../ui.css;
+   file này chỉ sắp xếp lại phần riêng của Slide maker. Nạp sau style.css (giữ như bản gốc) và ui.css. */
 
-[data-theme=light] {
-    --ui-bg: #fbf9f4;
-    --panel: #ffffff;
-    --panel2: #f5f1e7;
-    --field: #ffffff;
-    --line: #e0d7be;
-    --line2: #b9c5e0;
-    --drag: #ede7d6;
-    --txt: #161e38;
-    --txt2: #2b3e68;
-    --txt3: #222f52;
-    --mut: #5a6fa0;
-    --acc: #eacb4a;
-    --acc-ink: #161e38;
-    --acc-txt: #8c701b;
-    --acc-soft: rgba(234, 203, 74, .2);
-    --toast: #1c2745;
-}
-
-[data-theme=dark] {
-    --acc: #eacb4a;
-    --acc-ink: #161e38;
-    --acc-txt: #f0d96e;
-    --acc-soft: rgba(234, 203, 74, .14);
-}
-
-header {
-    justify-content: flex-start
-}
-
-.brand {
-    color: var(--txt);
-    font-weight: 600;
-    font-size: 16px;
-    text-decoration: none
-}
-
-.brand img {
-    border-radius: 50%;
-    object-fit: cover
-}
-
-.sitenav {
+/* ----- Thanh công cụ: mục đang mở + nút tải / trình chiếu ----- */
+.toolbar {
     display: flex;
-    gap: 4px
+    align-items: center;
+    gap: 8px 16px;
+    padding: 0 24px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
 }
 
-.sitenav a {
-    padding: 6px 12px;
-    border-radius: 8px;
-    color: var(--txt2);
+.toolbar h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.views {
+    display: flex;
+    gap: 20px;
+}
+
+.views button {
+    padding: 16px 0 14px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--mut);
     font-size: 14px;
     font-weight: 500;
-    text-decoration: none;
-    white-space: nowrap
+    line-height: 20px;
+    white-space: nowrap;
+    transition: color 0.15s;
 }
 
-.sitenav h1 {
-    display: inline;
-    font: inherit;
-    letter-spacing: 0
+.views button:hover {
+    color: var(--txt);
 }
 
-.sitenav a:hover {
-    background: var(--panel2)
+.views button.on {
+    border-bottom-color: var(--acc);
+    color: var(--txt);
 }
 
-.sitenav a[aria-current] {
-    background: var(--acc-soft);
-    color: var(--txt)
+.toolbar .ver {
+    margin-left: auto;
+    padding: 0;
+    border: 0;
+    font-size: 12px;
+    font-weight: 400;
 }
 
-.hbtns {
-    margin-left: auto
+/* ----- Bố cục: không còn cột điều hướng bên trái ----- */
+@media (min-width: 861px) {
+    body {
+        display: flex;
+        flex-direction: column;
+        height: 100dvh;
+    }
+
+    .sitehead,
+    .toolbar {
+        flex: none;
+    }
+
+    .app {
+        flex: 1;
+        min-height: 0;
+        height: auto;
+        grid-template-columns: minmax(0, 1fr) 7px var(--preview-w, 380px);
+    }
+
+    .app.slidesview .preview {
+        grid-column: 1 / -1;
+    }
+
+    .center {
+        padding: 24px 24px 48px;
+    }
+
+    .preview {
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+    }
+
+    .split {
+        border-left: 1px solid var(--line);
+        border-right: 0;
+    }
 }
 
+@media (min-width: 861px) and (max-width: 1100px) {
+    .app {
+        grid-template-columns: minmax(0, 1fr) 7px var(--preview-w, 300px);
+    }
+
+    .toolbar .ver {
+        display: none;
+    }
+
+    .hbtns {
+        margin-left: auto;
+    }
+}
+
+/* Điện thoại: các mục một hàng, hai nút hàng dưới; cả hai dính ở đầu trang khi cuộn */
+@media (max-width: 860px) {
+    .toolbar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        flex-wrap: wrap;
+        padding: 0 16px 10px;
+    }
+
+    .views {
+        width: 100%;
+        justify-content: space-between;
+        overflow-x: auto;
+    }
+
+    .views button {
+        padding: 12px 0 10px;
+    }
+
+    .toolbar .ver {
+        display: none;
+    }
+
+    .toolbar .hbtns {
+        width: 100%;
+    }
+
+    .toolbar .btn {
+        flex: 1;
+    }
+
+    .btn .lbl-long {
+        display: inline;
+    }
+
+    .btn .lbl-short {
+        display: none;
+    }
+}
+
+/* ----- Chọn bài từ danh sách ----- */
 .catalogbar {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: 6px 12px;
-    margin-bottom: 14px
+    margin-bottom: 16px;
 }
 
 .catalogbar label {
+    color: var(--txt2);
     font-size: 13px;
-    font-weight: 600;
-    color: var(--txt2)
+    font-weight: 500;
 }
 
-.catalogbar input {
+.catalogbar .field {
     flex: 1 1 220px;
     max-width: 420px;
-    padding: 8px 12px;
-    border: 1px solid var(--line);
-    border-radius: 9px;
-    background: var(--field);
+}
+
+/* ----- Ô nhập, chữ, thẻ: cùng cỡ với phần còn lại của site ----- */
+input[type="text"],
+input[type="number"],
+textarea {
+    padding: 9px 12px;
+    border-radius: 8px;
+}
+
+select {
+    padding: 9px 36px 9px 12px;
+    border-radius: 8px;
+}
+
+/* style.css đổi mũi tên sang 2 dải gradient khi focus → giữ mũi tên chung của ui.css */
+select:focus {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%237a8dbb' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+}
+
+.file input {
+    font-family: inherit;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--acc);
+    box-shadow: 0 0 0 1px var(--acc);
+}
+
+::placeholder {
+    color: var(--mut);
+    opacity: 1;
+}
+
+label.f,
+.switch {
+    font-weight: 500;
+}
+
+.pagetitle {
+    margin-bottom: 8px;
+}
+
+.help .card,
+#fontsPane .fontsbar {
+    margin-top: 16px;
+}
+
+.card h3 {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.sec h2 {
     color: var(--txt);
-    font: inherit;
-    font-size: 14px
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
 }
 
-@media(max-width:1000px) {
-    .ver {
-        display: none
-    }
+.previewhead b {
+    font-weight: 600;
 }
 
-/* Hẹp: menu xuống hàng thứ hai */
-@media(max-width:860px) {
-    header {
-        height: auto;
-        flex-wrap: wrap;
-        gap: 8px;
-        padding: 10px 14px
-    }
-
-    .sitenav {
-        order: 9;
-        width: 100%;
-        overflow-x: auto
-    }
+.songtab {
+    border-radius: 8px 8px 0 0;
+    font-weight: 500;
 }
 
-/* Điện thoại: chỉ còn logo để các nút vừa một hàng */
-@media(max-width:560px) {
-    .brand span {
-        display: none
-    }
+.songtab.on {
+    box-shadow: inset 0 2px 0 var(--acc);
+}
 
-    header .btn {
-        padding: 8px 10px
-    }
+.songtab .songflow {
+    color: var(--acc-txt);
+    font-weight: 500;
+}
 
-    header .btn.icon {
-        padding: 0
-    }
+.songadd {
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.subtabs {
+    width: fit-content;
+    max-width: 100%;
+}
+
+.subtabs button {
+    padding: 6px 14px;
 }

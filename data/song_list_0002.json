@@ -1,581 +1,581 @@
 [
-  {
-    "slug": "00051",
-    "eng-title": "Egypt",
-    "vi-title": "Ê-díp-tô",
-    "is_bilingual": true,
-    "author": "Bethel Music and Cory Asbury",
-    "genre": [
-      "Praise"
-    ],
-    "PIC": "Bethel Music",
-    "en-url": "https://www.youtube.com/watch?v=uEeCl1KyXiI&list=RDuEeCl1KyXiI&start_radio=1",
-    "vi-url": "https://youtu.be/EQ8yV4Zj6go?si=DugquB9SZ-2pNeAk",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00052",
-    "eng-title": "Who Am I",
-    "is_bilingual": false,
-    "author": "Chris Tomlin & Bethel Music",
-    "genre": [],
-    "PIC": "",
-    "en-url": "https://youtu.be/S-sm6D0UCIw?si=aVkPmdzhGm4mO54p",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00053",
-    "eng-title": "How Much Do I Love You",
-    "vi-title": "Con yêu Ngài bao nhiêu",
-    "is_bilingual": true,
-    "author": "",
-    "genre": [],
-    "PIC": "",
-    "en-url": "https://youtu.be/A94Pe474hYE?si=AAogSzMOyynBNclZ",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00054",
-    "eng-title": "Yet Not I But Through Christ In Me",
-    "is_bilingual": false,
-    "author": "",
-    "genre": [],
-    "PIC": "",
-    "en-url": "https://youtu.be/hwc2d1Xt8gM?si=iY0nxlAyVbLjy5Fa",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00055",
-    "eng-title": "Open The Eyes of My Heart",
-    "vi-title": "Nguyện Cha yêu thương",
-    "is_bilingual": true,
-    "author": "Paul Baloche",
-    "genre": [
-      "Worship"
-    ],
-    "PIC": "Paul Baloche",
-    "en-url": "https://youtu.be/GxeC48lfpz0?si=QnW0uuwGbUXSN4Z8",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00056",
-    "eng-title": "I Give You My Heart",
-    "is_bilingual": false,
-    "author": "",
-    "genre": [],
-    "PIC": "",
-    "en-url": "https://youtu.be/9bQY2komrnA?si=hKQ5xS3ydRwsOrEA",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00057",
-    "eng-title": "I Believe Creed",
-    "is_bilingual": false,
-    "author": "",
-    "genre": [],
-    "PIC": "",
-    "en-url": "https://youtu.be/QzT26YVEr24?si=idjDII9DMQu3lJiW",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00058",
-    "eng-title": "Lord, I Need You",
-    "is_bilingual": false,
-    "author": "Matt Maher; Christy Nockels; Daniel Carson; Jesse Reeves; Kristian Stanfill",
-    "genre": [
-      "Worship"
-    ],
-    "PIC": "Matt Maher",
-    "en-url": "https://youtu.be/LuvfMDhTyMA?si=3E0CXFLzikiSNrck",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00059",
-    "eng-title": "You Raise Me Up",
-    "is_bilingual": false,
-    "author": "",
-    "genre": [],
-    "PIC": "",
-    "en-url": "https://youtu.be/qM16xAiKKZA?si=RKZJmp2gFloqLQ7W",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00060",
-    "eng-title": "I Offer My Life",
-    "is_bilingual": false,
-    "author": "",
-    "genre": [],
-    "PIC": "",
-    "en-url": "https://youtu.be/TwNTHThR-Fw?si=7u9HRVpVDLtHje2D",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00061",
-    "eng-title": "God Will Make A Way",
-    "is_bilingual": false,
-    "author": "",
-    "genre": [],
-    "PIC": "",
-    "en-url": "https://youtu.be/_rSWXf2Y4z0?si=XehHEZ7eU4ZDKjux",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00062",
-    "eng-title": "You Are My All In All",
-    "is_bilingual": false,
-    "author": "",
-    "genre": [],
-    "PIC": "",
-    "en-url": "https://youtu.be/iULX09EOeO8?si=bz3FTzBxzhhL0hlV",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00063",
-    "eng-title": "Our God",
-    "is_bilingual": false,
-    "author": "",
-    "genre": [],
-    "PIC": "",
-    "en-url": "https://youtu.be/NJpt1hSYf2o?si=42N_e4keLGr9avWz",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00064",
-    "eng-title": "10,000 Reasons",
-    "vi-title": "Ngàn lời chúc tán",
-    "is_bilingual": true,
-    "author": "Jonas Myrin; Matt Redman",
-    "genre": [
-      "Praise"
-    ],
-    "PIC": "Matt Redman",
-    "en-url": "https://youtu.be/XtwIT8JjddM?si=FIngV6cclRsexaal",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00065",
-    "eng-title": "Oceans",
-    "is_bilingual": false,
-    "author": "Matt Crocker; Joel Houston; Salomon Ligthelm",
-    "genre": [
-      "Worship"
-    ],
-    "PIC": "Hillsong UNITED",
-    "en-url": "https://youtu.be/OP-00EwLdiU?si=sKVxL07uCAfzMoBN",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00066",
-    "eng-title": "The Truth",
-    "is_bilingual": false,
-    "author": "",
-    "genre": [],
-    "PIC": "",
-    "en-url": "https://youtu.be/nZrsG7Kf7Eo?si=UzrJnC88KbsGPSZe",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00067",
-    "eng-title": "As The Deer",
-    "is_bilingual": false,
-    "author": "",
-    "genre": [],
-    "PIC": "",
-    "en-url": "https://youtu.be/yQM7vChNCLY?si=I7UiPizX2QTNOmlq",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00068",
-    "eng-title": "I Surrender All",
-    "is_bilingual": false,
-    "author": "",
-    "genre": [],
-    "PIC": "",
-    "en-url": "https://youtu.be/yQM7vChNCLY?si=I7UiPizX2QTNOmlq",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00069",
-    "eng-title": "Worthy Is The Lamb",
-    "is_bilingual": false,
-    "author": "",
-    "genre": [],
-    "PIC": "",
-    "en-url": "https://youtu.be/YQlAzQDeBoM?si=TzmZCiYvFVVKjMrI",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00070",
-    "eng-title": "I Know Whom I Have Believed",
-    "vi-title": "Tôi biết đấng tôi đang tin",
-    "is_bilingual": true,
-    "author": "",
-    "genre": [],
-    "PIC": "",
-    "en-url": "https://youtu.be/rXE7WofDZLk?si=zaNcRWCUdYt6SuNm",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00071",
-    "eng-title": "Give thanks",
-    "is_bilingual": false,
-    "author": "",
-    "genre": [],
-    "PIC": "",
-    "en-url": "https://youtu.be/tE6FnIb-tYM?si=LW_dCjBr4QmXGRLU",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00072",
-    "eng-title": "Lord I Lift Your Name on High",
-    "vi-title": "Nguyện danh Chúa luôn được tôn cao",
-    "is_bilingual": true,
-    "author": "",
-    "genre": [],
-    "PIC": "",
-    "en-url": "https://youtu.be/tQiapzfQoq0?si=-Zcojcs1jcS5mK9b",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00073",
-    "eng-title": "Thank You For Loving Me",
-    "vi-title": "Tạ Ơn Chúa Yêu Con",
-    "is_bilingual": true,
-    "author": "",
-    "genre": [],
-    "PIC": "",
-    "vi-url": "https://youtu.be/27gQHfWQ4_E?si=KixnVotjjK2jgU5Q",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00074",
-    "vi-title": "Ngôi sao của",
-    "is_bilingual": false,
-    "author": "",
-    "genre": [],
-    "PIC": "",
-    "vi-url": "https://youtu.be/EdWILg8QUdI?si=Tzsm8DKu1IVvfoDi",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00075",
-    "vi-title": "Tình yêu của Ngài",
-    "is_bilingual": false,
-    "author": "",
-    "genre": [],
-    "PIC": "",
-    "vi-url": "https://youtu.be/KPQrs-antbQ?si=1c5ElR-B3VO1_82s",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00076",
-    "vi-title": "Nguyện cầu Thánh Linh Ngài",
-    "is_bilingual": false,
-    "author": "",
-    "genre": [],
-    "PIC": "",
-    "vi-url": "https://youtu.be/X7Eay00zGwQ?si=OF2zNjfUD-IoURCm",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00077",
-    "vi-title": "Lẽ sống đời tôi",
-    "is_bilingual": false,
-    "author": "",
-    "genre": [],
-    "PIC": "",
-    "vi-url": "https://youtu.be/BBEsiQHy6To?si=wS11clLsQTOL-uB8",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00078",
-    "vi-title": "Đến hết cuộc đời",
-    "is_bilingual": false,
-    "author": "",
-    "genre": [],
-    "PIC": "",
-    "vi-url": "https://youtu.be/7UIqsvqs3mA?si=OFRyLWmVMVBalR5R",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00079",
-    "vi-title": "Chúa dẫn đưa đời tôi",
-    "is_bilingual": false,
-    "author": "",
-    "genre": [],
-    "PIC": "",
-    "vi-url": "https://youtu.be/zraBB8vTAP4?si=2JYPgX8zXIlcbEP7",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00080",
-    "vi-title": "Cho đến mãi mãi",
-    "is_bilingual": false,
-    "author": "",
-    "genre": [],
-    "PIC": "",
-    "vi-url": "https://youtu.be/NSM2ogPqf0Q?si=_bMfZV5ri-R3j1ku",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00081",
-    "vi-title": "Cùng đến dâng lên lời suy tôn",
-    "is_bilingual": false,
-    "author": "",
-    "genre": [],
-    "PIC": "",
-    "vi-url": "https://youtu.be/THxPUhMJQLU?si=jsIZSUdnzgo9yz38",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00082",
-    "vi-title": "Chúa toàn năng",
-    "is_bilingual": false,
-    "author": "",
-    "genre": [],
-    "PIC": "",
-    "vi-url": "https://youtu.be/FVEnMPH3ivA?si=3bJ47YkupPCm60FR",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00083",
-    "eng-title": "Blessed be your name",
-    "vi-title": "Luôn ca ngợi Ngài",
-    "is_bilingual": true,
-    "author": "Matt Redman; Beth Redman",
-    "genre": [
-      "Praise"
-    ],
-    "PIC": "Matt Redman",
-    "vi-url": "https://youtu.be/hTwe7LMqF1o?si=SwUnU1X0i6CCUA2y",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00084",
-    "vi-title": "Ngài là muôn nhu cầu tôi",
-    "is_bilingual": false,
-    "author": "",
-    "genre": [],
-    "PIC": "",
-    "vi-url": "https://youtu.be/Dwtd3m38VpE?si=GliwPLzg0YVzOp8k",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00085",
-    "eng-title": "Just as I",
-    "vi-title": "Như chính con đây",
-    "is_bilingual": true,
-    "author": "",
-    "genre": [],
-    "PIC": "",
-    "vi-url": "https://youtu.be/Ef3VKp20108?si=rNlokFIKdQBc_hPE",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00086",
-    "vi-title": "Sức thiêng trong con",
-    "is_bilingual": false,
-    "author": "",
-    "genre": [],
-    "PIC": "",
-    "vi-url": "https://youtu.be/6R5Q2k50mtQ?si=0YwdS_hsSydutd_j",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00087",
-    "eng-title": "Here I am to worship",
-    "vi-title": "Chúa ơi, con thờ phượng Ngài",
-    "is_bilingual": true,
-    "author": "Tim Hughes",
-    "genre": [
-      "Worship"
-    ],
-    "PIC": "Tim Hughes",
-    "en-url": "https://youtu.be/6CKCThJB5w0?si=BUhwUH-LLxSAPRNt",
-    "vi-url": "https://youtu.be/pt9QepCky_8?si=MR7qb-gqh0LcUxYK",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00088",
-    "vi-title": "Christ trả xong tội trái",
-    "is_bilingual": false,
-    "author": "",
-    "genre": [],
-    "PIC": "",
-    "vi-url": "https://youtu.be/dLrnlnNUelk?si=Pqdm0FzCFwkcFX05",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00089",
-    "vi-title": "Xin Chúa nắn con theo ý Ngài",
-    "is_bilingual": false,
-    "author": "",
-    "genre": [],
-    "PIC": "",
-    "vi-url": "https://youtu.be/2GRcKtN72yE?si=OU1It7FnS8ncZsOa",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00090",
-    "vi-title": "Dâng Chúa lời ngợi ca",
-    "is_bilingual": false,
-    "author": "",
-    "genre": [],
-    "PIC": "",
-    "vi-url": "https://youtu.be/y0UreL5QDTM?si=_2M3iQn_Bfn7QMsM",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00091",
-    "vi-title": "Con tôn cao Ngài",
-    "is_bilingual": false,
-    "author": "",
-    "genre": [],
-    "PIC": "",
-    "vi-url": "https://youtu.be/y0UreL5QDTM?si=_2M3iQn_Bfn7QMsM",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00092",
-    "eng-title": "God you're so good",
-    "vi-title": "Ngài thật tốt thay",
-    "is_bilingual": true,
-    "author": "",
-    "genre": [],
-    "PIC": "",
-    "vi-url": "https://youtu.be/hRGFEWCQ3ZY?si=VwrA9xkGFshmkjJa",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00093",
-    "vi-title": "Ngài là Chúa của con",
-    "is_bilingual": false,
-    "author": "",
-    "genre": [],
-    "PIC": "",
-    "vi-url": "https://youtu.be/baC7Vph4fVs?si=-fTTmmS5vyt5VCLn",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00094",
-    "vi-title": "Khát khao dòng nước",
-    "is_bilingual": false,
-    "author": "",
-    "genre": [],
-    "PIC": "",
-    "vi-url": "https://youtu.be/zrMAOImjMy8?si=QmF1Idx8zdKY7Iru",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00095",
-    "vi-title": "Thưa gì với cha",
-    "is_bilingual": false,
-    "author": "",
-    "genre": [],
-    "PIC": "",
-    "vi-url": "https://youtu.be/BeUW4-GrgLE?si=jMQOfNvuUmpP5cDK",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00096",
-    "vi-title": "Ơn càng thêm ơn",
-    "is_bilingual": false,
-    "author": "",
-    "genre": [],
-    "PIC": "",
-    "vi-url": "https://youtu.be/EAgacy5Kqk8?si=hadiDuLS8M1LgOMm",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00097",
-    "eng-title": "Jesus overcame",
-    "vi-title": "Vua Jesus đắc thắng",
-    "is_bilingual": true,
-    "author": "",
-    "genre": [],
-    "PIC": "",
-    "vi-url": "https://youtu.be/V0yw71uIaB4?si=kJHuNnakGxW-GaQ1",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00098",
-    "vi-title": "Lý do Ngài đến",
-    "is_bilingual": false,
-    "author": "",
-    "genre": [],
-    "PIC": "",
-    "vi-url": "https://youtu.be/mJr-CE8R5FI?si=n8pBOGI-er_1i6qs",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00099",
-    "eng-title": "Thank you Lord",
-    "vi-title": "Cảm ơn Ngài",
-    "is_bilingual": true,
-    "author": "",
-    "genre": [],
-    "PIC": "",
-    "vi-url": "https://youtu.be/lyU_A6o0kyM?si=Mdg-w8tyTMmGmXGU",
-    "sheet-url": "",
-    "key chord": ""
-  },
-  {
-    "slug": "00100",
-    "vi-title": "Tâm hồn trong trắng",
-    "is_bilingual": false,
-    "author": "",
-    "genre": [],
-    "PIC": "",
-    "vi-url": "https://youtu.be/V906BWQcSf4?si=IgYS6UtrmOTFVefp",
-    "sheet-url": "",
-    "key chord": ""
-  }
+    {
+        "slug": "00051",
+        "eng-title": "Egypt",
+        "vi-title": "Ê-díp-tô",
+        "is_bilingual": true,
+        "author": "Bethel Music and Cory Asbury",
+        "genre": [
+            "Praise"
+        ],
+        "PIC": "Bethel Music",
+        "en-url": "https://www.youtube.com/watch?v=uEeCl1KyXiI&list=RDuEeCl1KyXiI&start_radio=1",
+        "vi-url": "https://youtu.be/EQ8yV4Zj6go?si=DugquB9SZ-2pNeAk",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00052",
+        "eng-title": "Who Am I",
+        "is_bilingual": false,
+        "author": "Chris Tomlin & Bethel Music",
+        "genre": [],
+        "PIC": "",
+        "en-url": "https://youtu.be/S-sm6D0UCIw?si=aVkPmdzhGm4mO54p",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00053",
+        "eng-title": "How Much Do I Love You",
+        "vi-title": "Con yêu Ngài bao nhiêu",
+        "is_bilingual": true,
+        "author": "",
+        "genre": [],
+        "PIC": "",
+        "en-url": "https://youtu.be/A94Pe474hYE?si=AAogSzMOyynBNclZ",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00054",
+        "eng-title": "Yet Not I But Through Christ In Me",
+        "is_bilingual": false,
+        "author": "",
+        "genre": [],
+        "PIC": "",
+        "en-url": "https://youtu.be/hwc2d1Xt8gM?si=iY0nxlAyVbLjy5Fa",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00055",
+        "eng-title": "Open The Eyes of My Heart",
+        "vi-title": "Nguyện Cha yêu thương",
+        "is_bilingual": true,
+        "author": "Paul Baloche",
+        "genre": [
+            "Worship"
+        ],
+        "PIC": "Paul Baloche",
+        "en-url": "https://youtu.be/GxeC48lfpz0?si=QnW0uuwGbUXSN4Z8",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00056",
+        "eng-title": "I Give You My Heart",
+        "is_bilingual": false,
+        "author": "",
+        "genre": [],
+        "PIC": "",
+        "en-url": "https://youtu.be/9bQY2komrnA?si=hKQ5xS3ydRwsOrEA",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00057",
+        "eng-title": "I Believe Creed",
+        "is_bilingual": false,
+        "author": "",
+        "genre": [],
+        "PIC": "",
+        "en-url": "https://youtu.be/QzT26YVEr24?si=idjDII9DMQu3lJiW",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00058",
+        "eng-title": "Lord, I Need You",
+        "is_bilingual": false,
+        "author": "Matt Maher; Christy Nockels; Daniel Carson; Jesse Reeves; Kristian Stanfill",
+        "genre": [
+            "Worship"
+        ],
+        "PIC": "Matt Maher",
+        "en-url": "https://youtu.be/LuvfMDhTyMA?si=3E0CXFLzikiSNrck",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00059",
+        "eng-title": "You Raise Me Up",
+        "is_bilingual": false,
+        "author": "",
+        "genre": [],
+        "PIC": "",
+        "en-url": "https://youtu.be/qM16xAiKKZA?si=RKZJmp2gFloqLQ7W",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00060",
+        "eng-title": "I Offer My Life",
+        "is_bilingual": false,
+        "author": "",
+        "genre": [],
+        "PIC": "",
+        "en-url": "https://youtu.be/TwNTHThR-Fw?si=7u9HRVpVDLtHje2D",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00061",
+        "eng-title": "God Will Make A Way",
+        "is_bilingual": false,
+        "author": "",
+        "genre": [],
+        "PIC": "",
+        "en-url": "https://youtu.be/_rSWXf2Y4z0?si=XehHEZ7eU4ZDKjux",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00062",
+        "eng-title": "You Are My All In All",
+        "is_bilingual": false,
+        "author": "",
+        "genre": [],
+        "PIC": "",
+        "en-url": "https://youtu.be/iULX09EOeO8?si=bz3FTzBxzhhL0hlV",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00063",
+        "eng-title": "Our God",
+        "is_bilingual": false,
+        "author": "",
+        "genre": [],
+        "PIC": "",
+        "en-url": "https://youtu.be/NJpt1hSYf2o?si=42N_e4keLGr9avWz",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00064",
+        "eng-title": "10,000 Reasons",
+        "vi-title": "Ngàn lời chúc tán",
+        "is_bilingual": true,
+        "author": "Jonas Myrin; Matt Redman",
+        "genre": [
+            "Praise"
+        ],
+        "PIC": "Matt Redman",
+        "en-url": "https://youtu.be/XtwIT8JjddM?si=FIngV6cclRsexaal",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00065",
+        "eng-title": "Oceans",
+        "is_bilingual": false,
+        "author": "Matt Crocker; Joel Houston; Salomon Ligthelm",
+        "genre": [
+            "Worship"
+        ],
+        "PIC": "Hillsong UNITED",
+        "en-url": "https://youtu.be/OP-00EwLdiU?si=sKVxL07uCAfzMoBN",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00066",
+        "eng-title": "The Truth",
+        "is_bilingual": false,
+        "author": "",
+        "genre": [],
+        "PIC": "",
+        "en-url": "https://youtu.be/nZrsG7Kf7Eo?si=UzrJnC88KbsGPSZe",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00067",
+        "eng-title": "As The Deer",
+        "is_bilingual": false,
+        "author": "",
+        "genre": [],
+        "PIC": "",
+        "en-url": "https://youtu.be/yQM7vChNCLY?si=I7UiPizX2QTNOmlq",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00068",
+        "eng-title": "I Surrender All",
+        "is_bilingual": false,
+        "author": "",
+        "genre": [],
+        "PIC": "",
+        "en-url": "https://youtu.be/yQM7vChNCLY?si=I7UiPizX2QTNOmlq",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00069",
+        "eng-title": "Worthy Is The Lamb",
+        "is_bilingual": false,
+        "author": "",
+        "genre": [],
+        "PIC": "",
+        "en-url": "https://youtu.be/YQlAzQDeBoM?si=TzmZCiYvFVVKjMrI",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00070",
+        "eng-title": "I Know Whom I Have Believed",
+        "vi-title": "Tôi biết đấng tôi đang tin",
+        "is_bilingual": true,
+        "author": "",
+        "genre": [],
+        "PIC": "",
+        "en-url": "https://youtu.be/rXE7WofDZLk?si=zaNcRWCUdYt6SuNm",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00071",
+        "eng-title": "Give thanks",
+        "is_bilingual": false,
+        "author": "",
+        "genre": [],
+        "PIC": "",
+        "en-url": "https://youtu.be/tE6FnIb-tYM?si=LW_dCjBr4QmXGRLU",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00072",
+        "eng-title": "Lord I Lift Your Name on High",
+        "vi-title": "Nguyện danh Chúa luôn được tôn cao",
+        "is_bilingual": true,
+        "author": "",
+        "genre": [],
+        "PIC": "",
+        "en-url": "https://youtu.be/tQiapzfQoq0?si=-Zcojcs1jcS5mK9b",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00073",
+        "eng-title": "Thank You For Loving Me",
+        "vi-title": "Tạ Ơn Chúa Yêu Con",
+        "is_bilingual": true,
+        "author": "",
+        "genre": [],
+        "PIC": "",
+        "vi-url": "https://youtu.be/27gQHfWQ4_E?si=KixnVotjjK2jgU5Q",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00074",
+        "vi-title": "Ngôi sao của",
+        "is_bilingual": false,
+        "author": "",
+        "genre": [],
+        "PIC": "",
+        "vi-url": "https://youtu.be/EdWILg8QUdI?si=Tzsm8DKu1IVvfoDi",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00075",
+        "vi-title": "Tình yêu của Ngài",
+        "is_bilingual": false,
+        "author": "",
+        "genre": [],
+        "PIC": "",
+        "vi-url": "https://youtu.be/KPQrs-antbQ?si=1c5ElR-B3VO1_82s",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00076",
+        "vi-title": "Nguyện cầu Thánh Linh Ngài",
+        "is_bilingual": false,
+        "author": "",
+        "genre": [],
+        "PIC": "",
+        "vi-url": "https://youtu.be/X7Eay00zGwQ?si=OF2zNjfUD-IoURCm",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00077",
+        "vi-title": "Lẽ sống đời tôi",
+        "is_bilingual": false,
+        "author": "",
+        "genre": [],
+        "PIC": "",
+        "vi-url": "https://youtu.be/BBEsiQHy6To?si=wS11clLsQTOL-uB8",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00078",
+        "vi-title": "Đến hết cuộc đời",
+        "is_bilingual": false,
+        "author": "",
+        "genre": [],
+        "PIC": "",
+        "vi-url": "https://youtu.be/7UIqsvqs3mA?si=OFRyLWmVMVBalR5R",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00079",
+        "vi-title": "Chúa dẫn đưa đời tôi",
+        "is_bilingual": false,
+        "author": "",
+        "genre": [],
+        "PIC": "",
+        "vi-url": "https://youtu.be/zraBB8vTAP4?si=2JYPgX8zXIlcbEP7",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00080",
+        "vi-title": "Cho đến mãi mãi",
+        "is_bilingual": false,
+        "author": "",
+        "genre": [],
+        "PIC": "",
+        "vi-url": "https://youtu.be/NSM2ogPqf0Q?si=_bMfZV5ri-R3j1ku",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00081",
+        "vi-title": "Cùng đến dâng lên lời suy tôn",
+        "is_bilingual": false,
+        "author": "",
+        "genre": [],
+        "PIC": "",
+        "vi-url": "https://youtu.be/THxPUhMJQLU?si=jsIZSUdnzgo9yz38",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00082",
+        "vi-title": "Chúa toàn năng",
+        "is_bilingual": false,
+        "author": "",
+        "genre": [],
+        "PIC": "",
+        "vi-url": "https://youtu.be/FVEnMPH3ivA?si=3bJ47YkupPCm60FR",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00083",
+        "eng-title": "Blessed be your name",
+        "vi-title": "Luôn ca ngợi Ngài",
+        "is_bilingual": true,
+        "author": "Matt Redman; Beth Redman",
+        "genre": [
+            "Praise"
+        ],
+        "PIC": "Matt Redman",
+        "vi-url": "https://youtu.be/hTwe7LMqF1o?si=SwUnU1X0i6CCUA2y",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00084",
+        "vi-title": "Ngài là muôn nhu cầu tôi",
+        "is_bilingual": false,
+        "author": "",
+        "genre": [],
+        "PIC": "",
+        "vi-url": "https://youtu.be/Dwtd3m38VpE?si=GliwPLzg0YVzOp8k",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00085",
+        "eng-title": "Just as I",
+        "vi-title": "Như chính con đây",
+        "is_bilingual": true,
+        "author": "",
+        "genre": [],
+        "PIC": "",
+        "vi-url": "https://youtu.be/Ef3VKp20108?si=rNlokFIKdQBc_hPE",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00086",
+        "vi-title": "Sức thiêng trong con",
+        "is_bilingual": false,
+        "author": "",
+        "genre": [],
+        "PIC": "",
+        "vi-url": "https://youtu.be/6R5Q2k50mtQ?si=0YwdS_hsSydutd_j",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00087",
+        "eng-title": "Here I am to worship",
+        "vi-title": "Chúa ơi, con thờ phượng Ngài",
+        "is_bilingual": true,
+        "author": "Tim Hughes",
+        "genre": [
+            "Worship"
+        ],
+        "PIC": "Tim Hughes",
+        "en-url": "https://youtu.be/6CKCThJB5w0?si=BUhwUH-LLxSAPRNt",
+        "vi-url": "https://youtu.be/pt9QepCky_8?si=MR7qb-gqh0LcUxYK",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00088",
+        "vi-title": "Christ trả xong tội trái",
+        "is_bilingual": false,
+        "author": "",
+        "genre": [],
+        "PIC": "",
+        "vi-url": "https://youtu.be/dLrnlnNUelk?si=Pqdm0FzCFwkcFX05",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00089",
+        "vi-title": "Xin Chúa nắn con theo ý Ngài",
+        "is_bilingual": false,
+        "author": "",
+        "genre": [],
+        "PIC": "",
+        "vi-url": "https://youtu.be/2GRcKtN72yE?si=OU1It7FnS8ncZsOa",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00090",
+        "vi-title": "Dâng Chúa lời ngợi ca",
+        "is_bilingual": false,
+        "author": "",
+        "genre": [],
+        "PIC": "",
+        "vi-url": "https://youtu.be/y0UreL5QDTM?si=_2M3iQn_Bfn7QMsM",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00091",
+        "vi-title": "Con tôn cao Ngài",
+        "is_bilingual": false,
+        "author": "",
+        "genre": [],
+        "PIC": "",
+        "vi-url": "https://youtu.be/y0UreL5QDTM?si=_2M3iQn_Bfn7QMsM",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00092",
+        "eng-title": "God you're so good",
+        "vi-title": "Ngài thật tốt thay",
+        "is_bilingual": true,
+        "author": "",
+        "genre": [],
+        "PIC": "",
+        "vi-url": "https://youtu.be/hRGFEWCQ3ZY?si=VwrA9xkGFshmkjJa",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00093",
+        "vi-title": "Ngài là Chúa của con",
+        "is_bilingual": false,
+        "author": "",
+        "genre": [],
+        "PIC": "",
+        "vi-url": "https://youtu.be/baC7Vph4fVs?si=-fTTmmS5vyt5VCLn",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00094",
+        "vi-title": "Khát khao dòng nước",
+        "is_bilingual": false,
+        "author": "",
+        "genre": [],
+        "PIC": "",
+        "vi-url": "https://youtu.be/zrMAOImjMy8?si=QmF1Idx8zdKY7Iru",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00095",
+        "vi-title": "Thưa gì với cha",
+        "is_bilingual": false,
+        "author": "",
+        "genre": [],
+        "PIC": "",
+        "vi-url": "https://youtu.be/BeUW4-GrgLE?si=jMQOfNvuUmpP5cDK",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00096",
+        "vi-title": "Ơn càng thêm ơn",
+        "is_bilingual": false,
+        "author": "",
+        "genre": [],
+        "PIC": "",
+        "vi-url": "https://youtu.be/EAgacy5Kqk8?si=hadiDuLS8M1LgOMm",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00097",
+        "eng-title": "Jesus overcame",
+        "vi-title": "Vua Jesus đắc thắng",
+        "is_bilingual": true,
+        "author": "",
+        "genre": [],
+        "PIC": "",
+        "vi-url": "https://youtu.be/V0yw71uIaB4?si=kJHuNnakGxW-GaQ1",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00098",
+        "vi-title": "Lý do Ngài đến",
+        "is_bilingual": false,
+        "author": "",
+        "genre": [],
+        "PIC": "",
+        "vi-url": "https://youtu.be/mJr-CE8R5FI?si=n8pBOGI-er_1i6qs",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00099",
+        "eng-title": "Thank you Lord",
+        "vi-title": "Cảm ơn Ngài",
+        "is_bilingual": true,
+        "author": "",
+        "genre": [],
+        "PIC": "",
+        "vi-url": "https://youtu.be/lyU_A6o0kyM?si=Mdg-w8tyTMmGmXGU",
+        "sheet-url": "",
+        "key chord": ""
+    },
+    {
+        "slug": "00100",
+        "vi-title": "Tâm hồn trong trắng",
+        "is_bilingual": false,
+        "author": "",
+        "genre": [],
+        "PIC": "",
+        "vi-url": "https://youtu.be/V906BWQcSf4?si=IgYS6UtrmOTFVefp",
+        "sheet-url": "",
+        "key chord": ""
+    }
 ]

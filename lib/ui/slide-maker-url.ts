@@ -6,5 +6,5 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
  * serve a folder's index file.
  */
 export function slideMakerUrl(songSlug?: string): string {
-  return `${basePath}/slide-maker/index.html${songSlug ? `?song=${songSlug}` : ""}`;
+    return `${basePath}/slide-maker/index.html${songSlug ? `?song=${songSlug}` : ""}`;
 }

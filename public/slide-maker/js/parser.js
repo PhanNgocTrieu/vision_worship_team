@@ -10,43 +10,75 @@
 
 /** Từ khoá nhận ra tên đoạn → loại đoạn (kind). */
 const SECTION_KEYWORDS = {
-    'tiền điệp khúc': 'pre', 'pre-chorus': 'pre', 'pre chorus': 'pre', 'prechorus': 'pre',
-    'điệp khúc': 'chorus', 'đk': 'chorus', 'dk': 'chorus', 'chorus': 'chorus', 'refrain': 'chorus',
-    'phiên khúc': 'verse', 'pk': 'verse', 'câu': 'verse', 'lời': 'verse', 'verse': 'verse',
-    'cầu nối': 'bridge', 'bridge': 'bridge',
-    'dạo đầu': 'intro', 'intro': 'intro',
-    'đoạn kết': 'outro', 'kết': 'outro', 'outro': 'outro', 'ending': 'outro', 'coda': 'outro',
-    'gian tấu': 'interlude', 'interlude': 'interlude',
-    'tag': 'tag',
-    'hook': 'hook',
+    "tiền điệp khúc": "pre",
+    "pre-chorus": "pre",
+    "pre chorus": "pre",
+    prechorus: "pre",
+    "điệp khúc": "chorus",
+    đk: "chorus",
+    dk: "chorus",
+    chorus: "chorus",
+    refrain: "chorus",
+    "phiên khúc": "verse",
+    pk: "verse",
+    câu: "verse",
+    lời: "verse",
+    verse: "verse",
+    "cầu nối": "bridge",
+    bridge: "bridge",
+    "dạo đầu": "intro",
+    intro: "intro",
+    "đoạn kết": "outro",
+    kết: "outro",
+    outro: "outro",
+    ending: "outro",
+    coda: "outro",
+    "gian tấu": "interlude",
+    interlude: "interlude",
+    tag: "tag",
+    hook: "hook",
 };
 
 /** Tên hiển thị của từng loại đoạn. */
 const SECTION_NAMES = {
     vi: {
-        pre: 'Tiền điệp khúc', chorus: 'Điệp khúc', verse: 'Lời', bridge: 'Cầu nối', intro: 'Dạo đầu',
-        outro: 'Kết', interlude: 'Gian tấu', tag: 'Tag', hook: 'Hook',
+        pre: "Tiền điệp khúc",
+        chorus: "Điệp khúc",
+        verse: "Lời",
+        bridge: "Cầu nối",
+        intro: "Dạo đầu",
+        outro: "Kết",
+        interlude: "Gian tấu",
+        tag: "Tag",
+        hook: "Hook",
     },
     en: {
-        pre: 'Pre-Chorus', chorus: 'Chorus', verse: 'Verse', bridge: 'Bridge', intro: 'Intro',
-        outro: 'Outro', interlude: 'Interlude', tag: 'Tag', hook: 'Hook',
+        pre: "Pre-Chorus",
+        chorus: "Chorus",
+        verse: "Verse",
+        bridge: "Bridge",
+        intro: "Intro",
+        outro: "Outro",
+        interlude: "Interlude",
+        tag: "Tag",
+        hook: "Hook",
     },
 };
 
 /** Màu theo loại đoạn: [cho nền tối, cho nền sáng]. */
 const SECTION_COLORS = {
-    chorus: ['#FFC94D', '#A86A00'],
-    verse: ['#7CC8FF', '#1F6FB2'],
-    pre: ['#FF9F5A', '#C25A12'],
-    bridge: ['#FF7EB6', '#C2185B'],
-    intro: ['#7EE0A6', '#1E8A55'],
-    interlude: ['#7EE0A6', '#1E8A55'],
-    outro: ['#B8A6FF', '#5B43C0'],
-    tag: ['#E3A6FF', '#8A3FB8'],
-    hook: ['#E3A6FF', '#8A3FB8'],
+    chorus: ["#FFC94D", "#A86A00"],
+    verse: ["#7CC8FF", "#1F6FB2"],
+    pre: ["#FF9F5A", "#C25A12"],
+    bridge: ["#FF7EB6", "#C2185B"],
+    intro: ["#7EE0A6", "#1E8A55"],
+    interlude: ["#7EE0A6", "#1E8A55"],
+    outro: ["#B8A6FF", "#5B43C0"],
+    tag: ["#E3A6FF", "#8A3FB8"],
+    hook: ["#E3A6FF", "#8A3FB8"],
 };
 
-const escapeRegExp = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const escapeRegExp = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 /** Dòng tên đoạn, VD: "ĐK:", "Lời 1.", "[Chorus]", "(Bridge) lời ngay sau tên".
         Nhóm bắt: 1 = từ khoá, 2 = số thứ tự, 3 = phần lời còn lại trên cùng dòng. */
@@ -55,27 +87,29 @@ const SECTION_LABEL_RE = (() => {
     const keywords = Object.keys(SECTION_KEYWORDS)
         .sort((a, b) => b.length - a.length)
         .map(escapeRegExp)
-        .join('|');
+        .join("|");
     return new RegExp(
-        '^[\\[(]?\\s*(' + keywords + ')' +       // mở ngoặc (nếu có) + từ khoá
-        '(?:\\s*(\\d+))?\\s*' +                   // số thứ tự (nếu có)
-        '(?:[\\])]\\s*[:.\\-–]?|[:.\\-–]|$)' +    // đóng ngoặc, hoặc dấu : . - –, hoặc hết dòng
-        '\\s*(.*)$',                              // phần lời còn lại
-        'iu',
+        "^[\\[(]?\\s*(" +
+            keywords +
+            ")" + // mở ngoặc (nếu có) + từ khoá
+            "(?:\\s*(\\d+))?\\s*" + // số thứ tự (nếu có)
+            "(?:[\\])]\\s*[:.\\-–]?|[:.\\-–]|$)" + // đóng ngoặc, hoặc dấu : . - –, hoặc hết dòng
+            "\\s*(.*)$", // phần lời còn lại
+        "iu",
     );
 })();
 
 /** Tên đoạn để hiện lên slide. lang = 'vi' | 'en' | 'both' ("Lời 1 · Verse 1"). */
 function sectionLabel(kind, num, lang) {
-    const suffix = num ? ' ' + num : '';
+    const suffix = num ? " " + num : "";
     const vi = SECTION_NAMES.vi[kind];
     const en = SECTION_NAMES.en[kind];
-    if (lang === 'both') return vi === en ? en + suffix : `${vi}${suffix} · ${en}${suffix}`;
+    if (lang === "both") return vi === en ? en + suffix : `${vi}${suffix} · ${en}${suffix}`;
     return (SECTION_NAMES[lang] || SECTION_NAMES.vi)[kind] + suffix;
 }
 
 /** Thứ tự các loại đoạn trong bảng "Màu chữ từng đoạn". */
-const SECTION_COLOR_KINDS = ['verse', 'pre', 'chorus', 'bridge', 'intro', 'interlude', 'outro', 'tag', 'hook'];
+const SECTION_COLOR_KINDS = ["verse", "pre", "chorus", "bridge", "intro", "interlude", "outro", "tag", "hook"];
 const SECTION_HEX_RE = /^#[0-9a-f]{6}$/i;
 
 /** Đọc màu riêng từng loại đoạn từ chuỗi JSON { loại: '#rrggbb' }; bỏ khoá / giá trị không hợp lệ. */
@@ -87,10 +121,10 @@ function parseSectionColors(text) {
         return {};
     }
     const clean = {};
-    if (!data || typeof data !== 'object' || Array.isArray(data)) return clean;
+    if (!data || typeof data !== "object" || Array.isArray(data)) return clean;
     for (const kind of SECTION_COLOR_KINDS) {
         const color = data[kind];
-        if (typeof color === 'string' && SECTION_HEX_RE.test(color)) clean[kind] = color.toLowerCase();
+        if (typeof color === "string" && SECTION_HEX_RE.test(color)) clean[kind] = color.toLowerCase();
     }
     return clean;
 }
@@ -108,7 +142,7 @@ function sectionColor(kind, onLightBackground) {
      title: Tên Việt | Tên Anh  → slide tựa đề tuỳ ý (VD: bài thứ 2 trong mashup)
      empty | trống              → slide trống (chỉ có nền, không chữ) */
 const COMMAND_RE = /^[\[(]?\s*(title|tựa đề|empty|trống)\s*[\])]?\s*(?:[:\-–]\s*(.*))?$/iu;
-const COMMANDS = { 'title': 'title', 'tựa đề': 'title', 'empty': 'empty', 'trống': 'empty' };
+const COMMANDS = { title: "title", "tựa đề": "title", empty: "empty", trống: "empty" };
 
 /* ---------- Hợp âm ---------- */
 
@@ -117,7 +151,11 @@ const CHORD_RE = /^[A-G](?:#|b)?(?:maj|min|m|M|sus|dim|aug|add)?\d*(?:(?:sus|add
 
 /** Dòng chỉ toàn hợp âm, VD: "C   G | Am  F". */
 function isChordLine(line) {
-    const tokens = line.replace(/[|()\-–]/g, ' ').trim().split(/\s+/).filter(Boolean);
+    const tokens = line
+        .replace(/[|()\-–]/g, " ")
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
     return tokens.length > 0 && tokens.every((token) => CHORD_RE.test(token));
 }
 
@@ -133,7 +171,7 @@ function isChordLine(line) {
    (có hợp âm rõ ràng khác) và không phải chữ đầu câu đứng trước một chữ thường ("Em yêu…"). */
 
 /** Hợp âm trùng với chữ thường gặp — cần thêm dấu hiệu mới xoá. */
-const CHORD_AMBIGUOUS = new Set(['A', 'Em']);
+const CHORD_AMBIGUOUS = new Set(["A", "Em"]);
 /** Hợp âm dính dấu câu rồi tới lời: "Ab.Tiếng", "G:Ngàn". */
 const CHORD_PREFIX_PUNCT_RE = /^([A-G](?:#|b)?[^\s.:]*?)[.:](?=\S)(.*)$/u;
 /** Hợp âm dính liền chữ thường (gõ thiếu dấu cách):
@@ -155,22 +193,29 @@ function classifyChordWord(word) {
     const [, lead, core, trail] = word.match(WORD_EDGE_RE);
     if (!core) return null;
     if (CHORD_RE.test(core)) {
-        return { kind: CHORD_AMBIGUOUS.has(core) ? 'ambiguous' : 'chord', rest: lead.replace(/[([]/g, '') + trail.replace(/[)\]]/g, '') };
+        return {
+            kind: CHORD_AMBIGUOUS.has(core) ? "ambiguous" : "chord",
+            rest: lead.replace(/[([]/g, "") + trail.replace(/[)\]]/g, ""),
+        };
     }
     const prefix = core.match(CHORD_PREFIX_PUNCT_RE);
-    if (prefix && CHORD_RE.test(prefix[1])) return { kind: 'prefix', rest: lead + prefix[2] + trail };
+    if (prefix && CHORD_RE.test(prefix[1])) return { kind: "prefix", rest: lead + prefix[2] + trail };
     const glued = core.match(CHORD_GLUED_RE);
-    if (glued && CHORD_RE.test(glued[1])) return { kind: 'glued', rest: lead + glued[2] + trail };
+    if (glued && CHORD_RE.test(glued[1])) return { kind: "glued", rest: lead + glued[2] + trail };
     const gluedVi = core.match(CHORD_GLUED_VI_RE);
     if (gluedVi && CHORD_RE.test(gluedVi[1]) && VI_DIACRITIC_RE.test(gluedVi[2])) {
         // Không có chữ tiếng Việt nào như "Fmchế" → chắc chắn là hợp âm, xoá cả khi dòng không có hợp âm khác
-        return { kind: 'prefix', rest: lead + gluedVi[2] + trail };
+        return { kind: "prefix", rest: lead + gluedVi[2] + trail };
     }
     // "Jê-Db" (+ "sus" ở từ sau): bỏ hợp âm, phần "Jê-" nối liền với từ kế tiếp
     const hyphen = word.match(CHORD_AFTER_HYPHEN_RE);
     if (hyphen && CHORD_RE.test(hyphen[2])) {
         // "Em" / "A" sau gạch nối không thể là chữ đầu câu → xử lý như kiểu dính liền (xoá khi dòng có hợp âm)
-        return { kind: CHORD_AMBIGUOUS.has(hyphen[2]) ? 'glued' : 'chord', rest: hyphen[1] + hyphen[3], joinNext: !hyphen[3] };
+        return {
+            kind: CHORD_AMBIGUOUS.has(hyphen[2]) ? "glued" : "chord",
+            rest: hyphen[1] + hyphen[3],
+            joinNext: !hyphen[3],
+        };
     }
     return null;
 }
@@ -184,34 +229,35 @@ function stripChordsFromLine(line) {
     let text = line.replace(/[\[(]\s*([^\])]+?)\s*[\])]/g, (match, inside) => {
         if (!CHORD_RE.test(inside)) return match;
         removed++;
-        return ' ';
+        return " ";
     });
 
     const words = text.split(/\s+/).filter(Boolean);
     const found = words.map(classifyChordWord);
     // Dòng "chắc chắn có hợp âm": có hợp âm rõ ràng (không phải A / Em, không phải kiểu dính liền chữ)
-    const annotated = removed > 0 || found.some((item) => item && (item.kind === 'chord' || item.kind === 'prefix'));
+    const annotated = removed > 0 || found.some((item) => item && (item.kind === "chord" || item.kind === "prefix"));
     const kept = [];
     words.forEach((word, index) => {
         const item = found[index];
         let remove = false;
-        if (item && item.kind === 'chord') remove = true;
-        else if (item && item.kind === 'prefix') remove = true;
-        else if (item && (item.kind === 'glued' || item.kind === 'ambiguous') && annotated) {
+        if (item && item.kind === "chord") remove = true;
+        else if (item && item.kind === "prefix") remove = true;
+        else if (item && (item.kind === "glued" || item.kind === "ambiguous") && annotated) {
             // Chữ đầu dòng đứng trước chữ thường ("Em yêu", "A mighty") là lời, không phải hợp âm
-            const next = words[index + 1] || '';
-            remove = item.kind === 'glued' || index > 0 || !/^\p{Ll}/u.test(next);
+            const next = words[index + 1] || "";
+            remove = item.kind === "glued" || index > 0 || !/^\p{Ll}/u.test(next);
         }
         if (!remove) {
             kept.push(word);
             return;
         }
         removed++;
-        if (item.rest.trim()) kept.push(item.joinNext ? item.rest + '\u0000' : item.rest);
+        if (item.rest.trim()) kept.push(item.joinNext ? item.rest + "\u0000" : item.rest);
     });
-    text = kept.join(' ')
-        .replace(/\u0000\s*/g, '') // "Jê-" + "sus" → "Jê-sus"
-        .replace(/\s+([,.;:!?])/g, '$1') // "đến , đem" → "đến, đem"
+    text = kept
+        .join(" ")
+        .replace(/\u0000\s*/g, "") // "Jê-" + "sus" → "Jê-sus"
+        .replace(/\s+([,.;:!?])/g, "$1") // "đến , đem" → "đến, đem"
         .trim();
     return { line: text, removed };
 }
@@ -220,7 +266,7 @@ function stripChordsFromLine(line) {
 function stripChordsFromText(text) {
     let removed = 0;
     const lines = [];
-    for (const raw of text.split('\n')) {
+    for (const raw of text.split("\n")) {
         const trimmed = raw.trim();
         // Dòng lệnh (title / empty) giữ nguyên
         if (trimmed && COMMAND_RE.test(trimmed)) {
@@ -230,11 +276,11 @@ function stripChordsFromText(text) {
         // Tên đoạn giữ nguyên; lời viết ngay sau tên đoạn ("ĐK: Am Ngàn xưa") vẫn được làm sạch
         const label = trimmed && trimmed.match(SECTION_LABEL_RE);
         if (label) {
-            const rest = label[3] || '';
+            const rest = label[3] || "";
             const result = rest ? stripChordsFromLine(rest) : { line: rest, removed: 0 };
             removed += result.removed;
             const head = trimmed.slice(0, trimmed.length - rest.length).trimEnd();
-            lines.push(result.removed ? [head, result.line].filter(Boolean).join(' ') : raw);
+            lines.push(result.removed ? [head, result.line].filter(Boolean).join(" ") : raw);
             continue;
         }
         const result = stripChordsFromLine(raw);
@@ -242,7 +288,7 @@ function stripChordsFromText(text) {
         if (result.line === null) continue;
         lines.push(result.removed ? result.line : raw);
     }
-    return { text: lines.join('\n'), removed };
+    return { text: lines.join("\n"), removed };
 }
 
 /* ---------- Lời copy từ web có dòng trống giữa MỌI dòng ---------- */
@@ -270,7 +316,7 @@ function looksDoubleSpaced(lines) {
         }
         if (COMMAND_RE.test(line)) continue;
         const label = line.match(SECTION_LABEL_RE);
-        if (label && !(label[3] || '').trim()) continue; // dòng chỉ có tên đoạn
+        if (label && !(label[3] || "").trim()) continue; // dòng chỉ có tên đoạn
         currentBlockSize++;
     }
     endBlock();
@@ -290,7 +336,7 @@ function collapseSingleBlankLines(lines) {
         }
         let end = i;
         while (end < lines.length && !lines[end].trim()) end++;
-        if (end - i >= 2) result.push('');
+        if (end - i >= 2) result.push("");
         i = end;
     }
     return result;
@@ -300,12 +346,12 @@ function collapseSingleBlankLines(lines) {
 
 /** options: { labLang, repeat (tự lặp đoạn ghi lại tên) } — hợp âm bỏ bằng nút "Xoá hợp âm" (stripChordsFromText). */
 function parseLyrics(text, options) {
-    let lines = cleanControlChars(text.normalize('NFC').replace(/\r/g, '')).split('\n');
+    let lines = cleanControlChars(text.normalize("NFC").replace(/\r/g, "")).split("\n");
     if (looksDoubleSpaced(lines)) lines = collapseSingleBlankLines(lines);
 
     const sections = [];
     let current = null;
-    const startSection = (label, kind = '', num = '') => {
+    const startSection = (label, kind = "", num = "") => {
         current = { label, kind, num, lines: [] };
         sections.push(current);
     };
@@ -324,8 +370,11 @@ function parseLyrics(text, options) {
         if (command) {
             sections.push({
                 marker: COMMANDS[command[1].toLowerCase()],
-                text: (command[2] || '').trim(),
-                label: '', kind: '', num: '', lines: [],
+                text: (command[2] || "").trim(),
+                label: "",
+                kind: "",
+                num: "",
+                lines: [],
             });
             current = null;
             continue;
@@ -337,11 +386,11 @@ function parseLyrics(text, options) {
             const [, keyword, num, rest] = label;
             const kind = SECTION_KEYWORDS[keyword.toLowerCase()];
             startSection(sectionLabel(kind, num, options.labLang), kind, num);
-            line = (rest || '').trim();
+            line = (rest || "").trim();
             if (!line) continue;
         }
 
-        if (!current) startSection('');
+        if (!current) startSection("");
         current.lines.push(line);
     }
 
@@ -377,13 +426,13 @@ function matchSections(viSections, enSections) {
         return viSections.map((_, i) => enSections[i] || null);
     }
 
-    const enByKind = {};       // 'chorus' → [các đoạn Chorus theo thứ tự]
+    const enByKind = {}; // 'chorus' → [các đoạn Chorus theo thứ tự]
     const enByKindAndNum = {}; // 'verse#2' → [các đoạn Verse 2 theo thứ tự]
     const enUnnamed = enSections.filter((section) => !section.kind);
     for (const section of enSections) {
         if (!section.kind) continue;
         (enByKind[section.kind] ||= []).push(section);
-        (enByKindAndNum[section.kind + '#' + section.num] ||= []).push(section);
+        (enByKindAndNum[section.kind + "#" + section.num] ||= []).push(section);
     }
 
     const timesSeen = {};
@@ -395,7 +444,7 @@ function matchSections(viSections, enSections) {
         const sameKind = enByKind[section.kind] || [];
 
         if (section.num) {
-            const key = section.kind + '#' + section.num;
+            const key = section.kind + "#" + section.num;
             const exact = enByKindAndNum[key];
             if (exact) {
                 const nthExact = (timesSeen[key] = (timesSeen[key] || 0) + 1);
@@ -444,9 +493,9 @@ function splitEvenly(lines, maxPerSlide) {
      (trừ khi bài hiện tại chưa hát đoạn nào — khi đó là slide tựa đề của chính bài này). */
 const FLOW_SEPARATOR_RE = /\s*(?:-+>|→|=+>|>|,|;|\n|[-–—]+)\s*/u;
 /** Tên đoạn có sẵn gạch nối ("pre-chorus"): không coi dấu "-" bên trong là dấu ngăn cách. */
-const FLOW_HYPHEN_WORDS = Object.keys(SECTION_KEYWORDS).filter((word) => word.includes('-'));
+const FLOW_HYPHEN_WORDS = Object.keys(SECTION_KEYWORDS).filter((word) => word.includes("-"));
 /** Ký tự tạm thay cho "-" trong FLOW_HYPHEN_WORDS lúc tách bước. */
-const FLOW_HYPHEN_GUARD = '\u0001';
+const FLOW_HYPHEN_GUARD = "\u0001";
 const FLOW_REPEAT_RE = /\s*(?:\(\s*)?[x×]\s*(\d+)\s*\)?\s*$/iu;
 /** Số lần lặp tối đa của một bước (tránh gõ nhầm "x100"). */
 const FLOW_MAX_REPEAT = 10;
@@ -463,7 +512,7 @@ function parseFlowStep(token) {
         name = name.slice(0, repeat.index).trim();
     }
 
-    const step = { token, kind: '', num: '' };
+    const step = { token, kind: "", num: "" };
     const song = name.match(FLOW_SONG_RE);
     if (song) {
         step.song = +song[1];
@@ -473,18 +522,18 @@ function parseFlowStep(token) {
     const command = name.match(COMMAND_RE);
     if (command) {
         step.marker = COMMANDS[command[1].toLowerCase()];
-        step.text = (command[2] || '').trim();
+        step.text = (command[2] || "").trim();
         return { step, times };
     }
 
     // Thử nguyên văn, rồi bỏ phần trong ngoặc, rồi từng phần trong ngoặc: "Câu 1 (verse 1)"
     const insideBrackets = [...name.matchAll(/\(([^)]*)\)/g)].map((match) => match[1].trim());
-    const candidates = [name, name.replace(/\([^)]*\)/g, ' ').trim(), ...insideBrackets];
+    const candidates = [name, name.replace(/\([^)]*\)/g, " ").trim(), ...insideBrackets];
     for (const candidate of candidates) {
         const label = candidate && candidate.match(SECTION_LABEL_RE);
         if (!label) continue;
         step.kind = SECTION_KEYWORDS[label[1].toLowerCase()];
-        step.num = label[2] || '';
+        step.num = label[2] || "";
         break;
     }
     return { step, times };
@@ -493,13 +542,14 @@ function parseFlowStep(token) {
 /** Chữ flow → danh sách bước (đã trải các bước "x2"). */
 function parseFlow(text) {
     const steps = [];
-    let source = (text || '').normalize('NFC');
+    let source = (text || "").normalize("NFC");
     for (const word of FLOW_HYPHEN_WORDS) {
-        const pattern = new RegExp(word.split('-').join('\\s*-\\s*'), 'giu');
+        const pattern = new RegExp(word.split("-").join("\\s*-\\s*"), "giu");
         source = source.replace(pattern, (match) => match.replace(/\s*-\s*/u, FLOW_HYPHEN_GUARD));
     }
-    const tokens = source.split(FLOW_SEPARATOR_RE)
-        .map((token) => token.split(FLOW_HYPHEN_GUARD).join('-').trim())
+    const tokens = source
+        .split(FLOW_SEPARATOR_RE)
+        .map((token) => token.split(FLOW_HYPHEN_GUARD).join("-").trim())
         .filter(Boolean);
     for (const token of tokens) {
         const { step, times } = parseFlowStep(token);
@@ -531,16 +581,16 @@ function findFlowSection(step, lyricSections) {
         Trả về [{ titleText, sections }] — titleText: chữ sau "title:" ('' = dùng tên bài ở ô Tên bài);
         bỏ các bài không có đoạn lời nào. */
 function splitFlowSongs(sections) {
-    const songs = [{ titleText: '', sections: [] }];
+    const songs = [{ titleText: "", sections: [] }];
     for (const section of sections) {
-        if (section.marker === 'title') songs.push({ titleText: section.text, sections: [] });
+        if (section.marker === "title") songs.push({ titleText: section.text, sections: [] });
         else if (!section.marker && section.lines.length) songs[songs.length - 1].sections.push(section);
     }
     return songs.filter((song) => song.sections.length);
 }
 
 /** Phần tựa phía trên của "A | B", chữ thường — để so tựa trong flow với tựa trong lời. */
-const flowTitleKey = (text) => (text || '').split('|')[0].trim().toLowerCase();
+const flowTitleKey = (text) => (text || "").split("|")[0].trim().toLowerCase();
 
 /** Bài có tựa khớp với chữ trong bước "title: …" (khớp đầu chuỗi cũng được); -1 nếu không có. */
 function findFlowSong(songs, text) {
@@ -575,18 +625,26 @@ function resolveFlow(steps, sections) {
             if (index >= 0 && index < songs.length) switchTo(index);
             return { step, section: null, songIndex: current, songFound: index >= 0 && index < songs.length };
         }
-        if (step.marker === 'title') {
+        if (step.marker === "title") {
             const byName = findFlowSong(songs, step.text);
             if (byName >= 0) switchTo(byName);
             else if (sungInCurrent && current < songs.length - 1) switchTo(current + 1);
             const song = songs[current];
             // Khớp tên bài → dùng đúng tựa ghi trong lời (VD "title: b" → "Bài B | Song B");
             // "title" không ghi tên → tựa của bài đó trong lời (bài 1 không có thì dùng ô Tên bài)
-            const text = byName >= 0 ? song.titleText : (step.text || (song ? song.titleText : ''));
-            return { step, songIndex: current, section: { marker: 'title', text, label: '', kind: '', num: '', lines: [] } };
+            const text = byName >= 0 ? song.titleText : step.text || (song ? song.titleText : "");
+            return {
+                step,
+                songIndex: current,
+                section: { marker: "title", text, label: "", kind: "", num: "", lines: [] },
+            };
         }
         if (step.marker) {
-            return { step, songIndex: current, section: { marker: step.marker, text: step.text, label: '', kind: '', num: '', lines: [] } };
+            return {
+                step,
+                songIndex: current,
+                section: { marker: step.marker, text: step.text, label: "", kind: "", num: "", lines: [] },
+            };
         }
         if (!step.kind) return { step, section: null, songIndex: current };
 
@@ -594,6 +652,12 @@ function resolveFlow(steps, sections) {
         const section = inSong || findFlowSection(step, allLyrics);
         if (section) sungInCurrent = true;
         const sectionSong = section ? songs.findIndex((song) => song.sections.includes(section)) : current;
-        return { step, section, songIndex: current, sectionSong, inOtherSong: !inSong && !!section && songs.length > 1 };
+        return {
+            step,
+            section,
+            songIndex: current,
+            sectionSong,
+            inOtherSong: !inSong && !!section && songs.length > 1,
+        };
     });
 }

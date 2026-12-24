@@ -34,29 +34,34 @@ const BASE_SIZE = { lyric: 84, title: 100 };
 /** Đo độ tràn (chế độ Cố định, xếp từ trên xuống): đo trên khung chữ hẹp đi 2%. Chữ ở khổ khác 1280px
         (thumbnail, trình chiếu 1920px) rộng hơn tới ~1.5% do làm tròn → câu vừa khít lúc đo sẽ bị xuống dòng
         khi hiển thị, chữ dài hơn số đo và vượt đáy. Khoảng an toàn này giúp số đo không ít dòng hơn thực tế. */
-const MEASURE_SAFE_WIDTH = '98%';
+const MEASURE_SAFE_WIDTH = "98%";
 /** Khoảng cách (% chiều cao slide) từ chữ tới đường kẻ giữa 2 ngôn ngữ. */
 const DIVIDER_GAP = 2.2;
 
 /* ---------- Danh sách slide ---------- */
 
-const cleanTitle = (value) => cleanControlChars(value).split('\n').map((line) => line.trim()).filter(Boolean).join('\n');
-const titleOneLine = (title) => title.split('\n').join(' + ');
+const cleanTitle = (value) =>
+    cleanControlChars(value)
+        .split("\n")
+        .map((line) => line.trim())
+        .filter(Boolean)
+        .join("\n");
+const titleOneLine = (title) => title.split("\n").join(" + ");
 
 /** Thông tin slide tựa đề. song: bài (tab) — { title, titleEn, artist }.
         Không có commandText → tên bài; có (dòng "title: A | B") → A tiếng Việt, B tiếng Anh. */
 function titleInfo(song, commandText) {
     if (!commandText) return { title: song.title, titleEn: song.titleEn, artist: song.artist };
-    const [vi, en] = commandText.split('|').map((part) => part.trim());
-    if (vi) return { title: vi, titleEn: en || '', artist: '' };
-    return { title: en || '', titleEn: '', artist: '' };
+    const [vi, en] = commandText.split("|").map((part) => part.trim());
+    if (vi) return { title: vi, titleEn: en || "", artist: "" };
+    return { title: en || "", titleEn: "", artist: "" };
 }
 
 /** Tách theo dòng "title" (mashup): mỗi bài là 1 mảng đoạn lời. */
 function splitSongs(sections) {
     const songs = [[]];
     for (const section of sections) {
-        if (section.marker === 'title') songs.push([]);
+        if (section.marker === "title") songs.push([]);
         else if (!section.marker) songs[songs.length - 1].push(section);
     }
     return songs.filter((song) => song.length);
@@ -75,9 +80,10 @@ function pairEnglishSections(viAll, enAll) {
     // (Verse 1 của bài 2 ↔ Verse 1 của bài 2); không thì ghép trên toàn bộ lời.
     const viSongs = splitSongs(viAll);
     const enSongs = splitSongs(enAll);
-    const groups = viSongs.length > 1 && viSongs.length === enSongs.length
-        ? viSongs.map((song, i) => [song, enSongs[i]])
-        : [[viLyrics, enLyrics]];
+    const groups =
+        viSongs.length > 1 && viSongs.length === enSongs.length
+            ? viSongs.map((song, i) => [song, enSongs[i]])
+            : [[viLyrics, enLyrics]];
     for (const [vi, en] of groups) {
         const matches = matchSections(vi, en);
         vi.forEach((section, i) => englishOf.set(section, matches[i]));
@@ -91,27 +97,25 @@ function pairEnglishSections(viAll, enAll) {
     }
 
     const used = new Set(englishOf.values());
-    const nameOf = (section) => section.label || t('unnamed');
-    const missing = enLyrics.length
-        ? [...new Set(viLyrics.filter((s) => !englishOf.get(s)).map(nameOf))]
-        : [];
+    const nameOf = (section) => section.label || t("unnamed");
+    const missing = enLyrics.length ? [...new Set(viLyrics.filter((s) => !englishOf.get(s)).map(nameOf))] : [];
     const unused = enLyrics.filter((s) => !used.has(s)).map(nameOf);
     return { englishOf, missing, unused };
 }
 
 /** Dòng gợi ý dưới ô lời tiếng Anh: cảnh báo khi có đoạn không ghép được. */
 function showPairingHint({ missing, unused }) {
-    const hint = $('biHint');
+    const hint = $("biHint");
     if (!missing.length && !unused.length) {
-        hint.textContent = t('biHint');
-        hint.style.color = '';
+        hint.textContent = t("biHint");
+        hint.style.color = "";
         return;
     }
     const problems = [];
-    if (missing.length) problems.push(t('biMissing', { x: missing.join(', ') }));
-    if (unused.length) problems.push(t('biUnused', { x: unused.join(', ') }));
-    hint.textContent = '⚠ ' + problems.join(' ') + ' ' + t('biFix');
-    hint.style.color = 'var(--acc-txt)';
+    if (missing.length) problems.push(t("biMissing", { x: missing.join(", ") }));
+    if (unused.length) problems.push(t("biUnused", { x: unused.join(", ") }));
+    hint.textContent = "⚠ " + problems.join(" ") + " " + t("biFix");
+    hint.style.color = "var(--acc-txt)";
 }
 
 /** Slide của một bài (một tab). song: { title, titleEn, artist, lyrics, lyricsEn, flow } (tên đã làm sạch).
@@ -132,20 +136,20 @@ function buildSongSlides(song, options, sectionStart) {
     const slides = [];
 
     // Tựa đề tự động ở đầu bài — bỏ qua nếu lời (hoặc flow) đã bắt đầu bằng "title"
-    const startsWithTitle = sequence[0] && sequence[0].section.marker === 'title';
+    const startsWithTitle = sequence[0] && sequence[0].section.marker === "title";
     if (options.titleSlide && song.title && !startsWithTitle) {
-        slides.push({ type: 'title', title: titleInfo(song) });
+        slides.push({ type: "title", title: titleInfo(song) });
     }
 
     const timesUsed = new Map(); // đoạn hát lần thứ 2 trở đi (theo flow) được đánh dấu ↻
     sequence.forEach(({ section, flowItem }, position) => {
         const sectionIndex = sectionStart + position;
         const slideCountBefore = slides.length;
-        if (section.marker === 'empty') {
-            slides.push({ type: 'empty' });
-        } else if (section.marker === 'title') {
+        if (section.marker === "empty") {
+            slides.push({ type: "empty" });
+        } else if (section.marker === "title") {
             const info = titleInfo(song, section.text);
-            if (info.title || info.titleEn) slides.push({ type: 'title', title: info });
+            if (info.title || info.titleEn) slides.push({ type: "title", title: info });
         } else {
             const used = (timesUsed.get(section) || 0) + 1;
             timesUsed.set(section, used);
@@ -158,7 +162,7 @@ function buildSongSlides(song, options, sectionStart) {
             for (const lines of splitEvenly(section.lines, options.linesPerSlide)) {
                 const end = start + lines.length;
                 slides.push({
-                    type: 'lyric',
+                    type: "lyric",
                     lines,
                     linesEn: english ? english.lines.slice(enIndex(start), enIndex(end)) : [],
                     label: section.label,
@@ -183,7 +187,7 @@ function buildSlides(options) {
     options.songs.forEach((song, songIndex) => {
         const result = buildSongSlides(song, song.opts, sectionStart);
         sectionStart += result.sectionCount;
-        if (song.opts.endBlank && result.slides.length) result.slides.push({ type: 'blank' });
+        if (song.opts.endBlank && result.slides.length) result.slides.push({ type: "blank" });
         for (const slide of result.slides) {
             slide.songIndex = songIndex;
             slide.opts = song.opts;
@@ -214,15 +218,15 @@ function computeLayout(position, bilingual, hasLabel) {
     let top;
     let bottom;
     let label = null;
-    let singleAlign = 'center';
-    if (position === 'top') {
+    let singleAlign = "center";
+    if (position === "top") {
         // Lời bắt đầu ngay DƯỚI tên đoạn (tên đoạn sát mép trên) và xếp từ trên xuống;
         // vùng lời kéo tới gần đáy (như "Giữa màn hình") → chỉ tràn khi chữ chạm đáy, cỡ chữ không bị thu nhỏ
         if (hasLabel) label = { top: 3.5, bottom: 10 };
         top = hasLabel ? 11 : 4;
         bottom = bilingual && hasLabel ? 88 : 92;
-        singleAlign = 'top';
-    } else if (position === 'bottom') {
+        singleAlign = "top";
+    } else if (position === "bottom") {
         // Livestream: lời nằm ở phần dưới màn hình, tên đoạn ngay phía trên lời
         top = bilingual ? 54 : 64;
         bottom = bilingual ? 96 : 95;
@@ -240,43 +244,46 @@ function computeLayout(position, bilingual, hasLabel) {
     const gap = DIVIDER_GAP;
     return {
         boxes: [
-            { top, bottom: middle - gap, align: 'bottom' },
-            { top: middle + gap, bottom, align: 'top' },
+            { top, bottom: middle - gap, align: "bottom" },
+            { top: middle + gap, bottom, align: "top" },
         ],
         label,
         divider: middle,
-        stack: position === 'top' ? { top, bottom } : null,
+        stack: position === "top" ? { top, bottom } : null,
     };
 }
 
 /* ---------- Đo cỡ chữ ---------- */
 
-const measureBox = $('meas').querySelector('.box');
-const measureText = $('meas').querySelector('.t');
+const measureBox = $("meas").querySelector(".box");
+const measureText = $("meas").querySelector(".t");
 
 /** Mỗi câu là 1 .ln; trong câu, mỗi vế (tách sau dấu , ; :) là 1 .ph để khi phải xuống dòng
         thì ưu tiên ngắt ở dấu câu ("Tán dương Ngài không thôi, / tán dương đời đời"). */
-const phrasesHtml = (line) => line.split(/(?<=[,;:])\s+/)
-    .map((phrase) => `<span class="ph">${escapeHtml(phrase)}</span>`).join(' ');
-const linesHtml = (lines) => lines.map((line) => `<span class="ln">${phrasesHtml(line)}</span>`).join('');
+const phrasesHtml = (line) =>
+    line
+        .split(/(?<=[,;:])\s+/)
+        .map((phrase) => `<span class="ph">${escapeHtml(phrase)}</span>`)
+        .join(" ");
+const linesHtml = (lines) => lines.map((line) => `<span class="ln">${phrasesHtml(line)}</span>`).join("");
 
 /** HTML của slide tựa đề: có tên tiếng Anh thì 2 phần (tên Việt | tên Anh + tác giả). */
 function titleHtmlParts(info) {
-    const artist = info.artist ? `<span class="sub">${escapeHtml(info.artist)}</span>` : '';
-    const vi = linesHtml(info.title.split('\n'));
+    const artist = info.artist ? `<span class="sub">${escapeHtml(info.artist)}</span>` : "";
+    const vi = linesHtml(info.title.split("\n"));
     if (!info.titleEn) return [vi + artist];
-    return [vi, linesHtml(info.titleEn.split('\n')) + artist];
+    return [vi, linesHtml(info.titleEn.split("\n")) + artist];
 }
 
 /** Đặt html vào ô đo #meas theo vị trí box; trả về hàm fits(size) và chiều cao ô (px). */
 function prepareMeasure(html, box) {
-    measureBox.style.top = box.top + '%';
-    measureBox.style.bottom = 100 - box.bottom + '%';
+    measureBox.style.top = box.top + "%";
+    measureBox.style.bottom = 100 - box.bottom + "%";
     measureText.innerHTML = html;
-    measureText.classList.remove('nw');
+    measureText.classList.remove("nw");
     const boxHeight = measureBox.clientHeight;
     const fits = (size) => {
-        measureText.style.fontSize = size + 'px';
+        measureText.style.fontSize = size + "px";
         return measureText.scrollWidth <= measureText.clientWidth + 1 && measureText.offsetHeight <= boxHeight + 1;
     };
     return { fits, boxHeight };
@@ -309,15 +316,13 @@ function fitFontSize(html, basePx, options, box) {
     const { fits } = prepareMeasure(html, box);
     const maxSize = Math.round((basePx * options.scale) / 100);
     const largestFittingSize = () => largestSize(fits, maxSize);
-    measureText.classList.add('nw');
+    measureText.classList.add("nw");
     const oneLineSize = largestFittingSize();
-    measureText.classList.remove('nw');
+    measureText.classList.remove("nw");
     if (oneLineSize >= maxSize) return { size: oneLineSize, noWrap: true, oneLineSize };
 
     const wrapSize = largestFittingSize();
-    const noWrap = options.wrap === 'oneLine'
-        ? oneLineSize >= MIN_NOWRAP_PX
-        : wrapSize < oneLineSize * WRAP_GAIN;
+    const noWrap = options.wrap === "oneLine" ? oneLineSize >= MIN_NOWRAP_PX : wrapSize < oneLineSize * WRAP_GAIN;
     return { size: noWrap ? oneLineSize : wrapSize, noWrap, oneLineSize };
 }
 
@@ -331,10 +336,12 @@ function measureFixed(html, sizePx, box) {
     const { fits, boxHeight } = prepareMeasure(html, box);
     measureText.style.width = MEASURE_SAFE_WIDTH;
     const maxFit = largestSize(fits, 400);
-    measureText.style.fontSize = sizePx + 'px';
+    measureText.style.fontSize = sizePx + "px";
     const overflowX = measureText.scrollWidth > measureText.clientWidth + 1;
-    const fill = overflowX ? Math.max(1.01, measureText.offsetHeight / boxHeight) : measureText.offsetHeight / boxHeight;
-    measureText.style.width = '';
+    const fill = overflowX
+        ? Math.max(1.01, measureText.offsetHeight / boxHeight)
+        : measureText.offsetHeight / boxHeight;
+    measureText.style.width = "";
     return { fill, maxFit };
 }
 
@@ -342,12 +349,12 @@ function measureFixed(html, sizePx, box) {
 function measureTextHeight(html, sizePx, area, noWrap) {
     prepareMeasure(html, area);
     measureText.style.width = MEASURE_SAFE_WIDTH;
-    measureText.classList.toggle('nw', !!noWrap);
-    measureText.style.fontSize = sizePx + 'px';
-    const height = (measureText.offsetHeight / $('meas').clientHeight) * 100;
+    measureText.classList.toggle("nw", !!noWrap);
+    measureText.style.fontSize = sizePx + "px";
+    const height = (measureText.offsetHeight / $("meas").clientHeight) * 100;
     const overflowX = !noWrap && measureText.scrollWidth > measureText.clientWidth + 1;
-    measureText.classList.remove('nw');
-    measureText.style.width = '';
+    measureText.classList.remove("nw");
+    measureText.style.width = "";
     return { height, overflowX };
 }
 
@@ -357,7 +364,11 @@ function stackedFill(slide, sizePx, sizeEnPx) {
     const vi = measureTextHeight(linesHtml(slide.lines), sizePx, area, slide.noWrap);
     const en = measureTextHeight(linesHtml(slide.linesEn), sizeEnPx, area, slide.noWrap);
     const fill = (vi.height + 2 * DIVIDER_GAP + en.height) / (area.bottom - area.top);
-    return { fill: vi.overflowX || en.overflowX ? Math.max(1.01, fill) : fill, viHeight: vi.height, enHeight: en.height };
+    return {
+        fill: vi.overflowX || en.overflowX ? Math.max(1.01, fill) : fill,
+        viHeight: vi.height,
+        enHeight: en.height,
+    };
 }
 
 /** "Phía trên" + song ngữ: xếp lời trên → đường kẻ → lời dưới sát nhau từ đỉnh vùng lời xuống
@@ -370,9 +381,9 @@ function stackFromTop(slide) {
     slide.layout = {
         ...slide.layout,
         boxes: [
-            { top: area.top, bottom: divider - DIVIDER_GAP, align: 'bottom' },
+            { top: area.top, bottom: divider - DIVIDER_GAP, align: "bottom" },
             // Tràn: ô dưới kéo dài theo chữ (slide bị đánh dấu tràn) thay vì bị cắt
-            { top: enTop, bottom: Math.max(area.bottom, enTop + enHeight), align: 'top' },
+            { top: enTop, bottom: Math.max(area.bottom, enTop + enHeight), align: "top" },
         ],
         divider,
     };
@@ -402,7 +413,7 @@ function sizeLyricSlideFixed(slide, options) {
         slide.fontSizeEn = englishSizePx(options.fontPx);
         slide.fill = stackFromTop(slide);
         slide.maxFit = largestSize((size) => stackedFill(slide, size, englishSizePx(size)).fill <= 1, 400);
-        slide.fit = slide.fill > 1 + 0.01 ? 'over' : slide.fill >= FIT_WARN_RATIO ? 'warn' : 'ok';
+        slide.fit = slide.fill > 1 + 0.01 ? "over" : slide.fill >= FIT_WARN_RATIO ? "warn" : "ok";
         return;
     }
 
@@ -414,7 +425,7 @@ function sizeLyricSlideFixed(slide, options) {
         slide.fill = Math.max(slide.fill, en.fill);
         slide.maxFit = Math.min(slide.maxFit, en.maxFit + EN_SIZE_DIFF_PX);
     }
-    slide.fit = slide.fill > 1 + 0.01 ? 'over' : slide.fill >= FIT_WARN_RATIO ? 'warn' : 'ok';
+    slide.fit = slide.fill > 1 + 0.01 ? "over" : slide.fill >= FIT_WARN_RATIO ? "warn" : "ok";
 }
 
 /** Slide tựa đề luôn ở giữa màn hình — không theo tuỳ chọn "Vị trí" (chỉ áp dụng cho lời),
@@ -425,7 +436,7 @@ function sizeTitleSlide(slide, options) {
     const titleOptions = { ...options, scale: 100 }; // cỡ tựa đề không nhân với "Cỡ chữ tối đa" của lời
     const base = options.titleSize || BASE_SIZE.title;
     slide.bilingual = parts.length > 1;
-    slide.layout = computeLayout('center', slide.bilingual, false);
+    slide.layout = computeLayout("center", slide.bilingual, false);
     slide.noWrap = false;
     slide.lyricColor = options.titleColor || null;
     slide.lyricColorEn = options.titleColorEn || null;
@@ -457,17 +468,17 @@ function sizeLyricSlide(slide, options) {
 /** Tính bố cục và cỡ chữ cho mọi slide (slide phải có sẵn .background). */
 function sizeSlides(slides, options) {
     for (const slide of slides) {
-        if (slide.type === 'title') sizeTitleSlide(slide, options);
-        else if (slide.type === 'lyric' && options.sizeMode === 'fixed') sizeLyricSlideFixed(slide, options);
-        else if (slide.type === 'lyric') sizeLyricSlide(slide, options);
+        if (slide.type === "title") sizeTitleSlide(slide, options);
+        else if (slide.type === "lyric" && options.sizeMode === "fixed") sizeLyricSlideFixed(slide, options);
+        else if (slide.type === "lyric") sizeLyricSlide(slide, options);
         else slide.fontSize = 0;
     }
 
     // Cỡ chữ đồng đều: mọi slide lời dùng chung cỡ nhỏ nhất. Ở chế độ "Tự động" câu dài đã
     // được xuống dòng nên cỡ chung chỉ bị giới hạn bởi slide nhiều dòng nhất (chiều cao).
     // Ngắt dòng xét lại TỪNG slide: ở cỡ chung, slide nào vẫn giữ được 1 dòng thì giữ.
-    const lyricSlides = slides.filter((slide) => slide.type === 'lyric');
-    if (options.sizeMode !== 'fixed' && options.sameSize && lyricSlides.length) {
+    const lyricSlides = slides.filter((slide) => slide.type === "lyric");
+    if (options.sizeMode !== "fixed" && options.sameSize && lyricSlides.length) {
         const size = Math.min(...lyricSlides.map((slide) => slide.fontSize));
         for (const slide of lyricSlides) {
             slide.fontSize = size;
@@ -481,7 +492,7 @@ function sizeSlides(slides, options) {
     }
 
     // "Phía trên" + song ngữ (Tự động): cỡ chữ đo theo vùng chia đôi, rồi xếp lại sát nhau từ đỉnh xuống
-    if (options.sizeMode !== 'fixed') {
+    if (options.sizeMode !== "fixed") {
         for (const slide of lyricSlides) {
             if (slide.bilingual && slide.layout.stack) stackFromTop(slide);
         }
@@ -493,10 +504,10 @@ function sizeSlides(slides, options) {
 /** Biến CSS của slide theo thuộc tính bài (màu chữ, font, đậm, viết hoa, đổ bóng) — gắn trên từng
         phần tử .slide (và ô đo #meas trước khi đo một bài) để mỗi bài hiển thị theo thuộc tính riêng. */
 function applySlideVars(element, opts) {
-    element.style.setProperty('--fg', opts.textColor);
-    element.style.setProperty('--font', `'${opts.fontName}'`);
-    element.style.setProperty('--weight', opts.bold ? 700 : 500);
-    element.style.setProperty('--tt', opts.upper ? 'uppercase' : 'none');
+    element.style.setProperty("--fg", opts.textColor);
+    element.style.setProperty("--font", `'${opts.fontName}'`);
+    element.style.setProperty("--weight", opts.bold ? 700 : 500);
+    element.style.setProperty("--tt", opts.upper ? "uppercase" : "none");
 }
 
 const verticalStyle = (area) => `top:${area.top}%;bottom:${100 - area.bottom}%`;
@@ -507,34 +518,36 @@ const fontSizeStyle = (px) => `font-size:${(px / 12.8).toFixed(3)}cqw`;
 /** options: tuỳ chọn chung — thuộc tính của chính slide (slide.opts, theo bài) được ưu tiên. */
 function createSlideElement(slide, options) {
     const opts = slide.opts || options;
-    const element = document.createElement('div');
-    element.className = 'slide';
+    const element = document.createElement("div");
+    element.className = "slide";
     applySlideVars(element, opts);
-    if (slide.type === 'blank') {
-        element.classList.add('blank');
+    if (slide.type === "blank") {
+        element.classList.add("blank");
         return element;
     }
     if (slide.background) element.classList.add(slide.background.className);
-    if (slide.type === 'empty') return element;
+    if (slide.type === "empty") return element;
 
     const { layout } = slide;
     let textParts;
-    if (slide.type === 'title') textParts = titleHtmlParts(slide.title);
+    if (slide.type === "title") textParts = titleHtmlParts(slide.title);
     else if (slide.bilingual) textParts = [linesHtml(slide.lines), linesHtml(slide.linesEn)];
     else textParts = [linesHtml(slide.lines)];
 
-    const textStyles = [fontSizeStyle(slide.fontSize) + (slide.lyricColor ? `;color:${slide.lyricColor}` : '')];
-    if (slide.bilingual) textStyles.push(fontSizeStyle(slide.fontSizeEn) + `;color:${slide.lyricColorEn || opts.textColorEn}`);
+    const textStyles = [fontSizeStyle(slide.fontSize) + (slide.lyricColor ? `;color:${slide.lyricColor}` : "")];
+    if (slide.bilingual)
+        textStyles.push(fontSizeStyle(slide.fontSizeEn) + `;color:${slide.lyricColorEn || opts.textColorEn}`);
 
-    let html = '';
+    let html = "";
     if (layout.label) {
-        const color = slide.labelColor || 'var(--fg)';
+        const color = slide.labelColor || "var(--fg)";
         html += `<div class="sl" style="${verticalStyle(layout.label)};color:${color}">${escapeHtml(slide.label)}</div>`;
     }
     layout.boxes.forEach((box, i) => {
-        html += `<div class="box align-${box.align}" style="${verticalStyle(box)}">`
-            + `<div class="t${slide.noWrap ? ' nw' : ''}" style="${textStyles[i]}">${textParts[i]}</div>`
-            + '</div>';
+        html +=
+            `<div class="box align-${box.align}" style="${verticalStyle(box)}">` +
+            `<div class="t${slide.noWrap ? " nw" : ""}" style="${textStyles[i]}">${textParts[i]}</div>` +
+            "</div>";
     });
     if (layout.divider != null) html += `<div class="dv" style="top:${layout.divider}%"></div>`;
 

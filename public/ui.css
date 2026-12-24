@@ -1,0 +1,326 @@
+/* Shared look of V-Worship: colours, header, buttons, fields, cards.
+   Loaded by the Next.js pages (app/layout.tsx) and by the slide maker (public/slide-maker/index.html).
+   Change a colour or a button here and both follow. */
+
+[data-theme="light"] {
+    color-scheme: light;
+    --ui-bg: #fbf9f4;
+    --panel: #ffffff;
+    --panel2: #f5f1e7;
+    --field: #ffffff;
+    --line: #e0d7be;
+    --line2: #b9c5e0;
+    --drag: #ede7d6;
+    --txt: #161e38;
+    --txt2: #2b3e68;
+    --txt3: #222f52;
+    --mut: #5a6fa0;
+    --acc: #eacb4a;
+    --acc-ink: #161e38;
+    --acc-txt: #8c701b;
+    --acc-soft: rgba(234, 203, 74, 0.2);
+    --pri: #1c2745;
+    --pri-hover: #2b3e68;
+    --pri-ink: #ffffff;
+    --on-bg: #dce2f0;
+    --toast: #1c2745;
+    --card-shadow: none;
+}
+
+[data-theme="dark"] {
+    color-scheme: dark;
+    --ui-bg: #0e1426;
+    --panel: #161e38;
+    --panel2: #1c2745;
+    --field: #0e1426;
+    --line: #2b3a60;
+    --line2: #46598a;
+    --drag: #222f52;
+    --txt: #eef1f8;
+    --txt2: #c5cfe6;
+    --txt3: #dce2f0;
+    --mut: #93a4cc;
+    --acc: #eacb4a;
+    --acc-ink: #161e38;
+    --acc-txt: #f0d96e;
+    --acc-soft: rgba(234, 203, 74, 0.14);
+    --pri: #eacb4a;
+    --pri-hover: #f0d96e;
+    --pri-ink: #161e38;
+    --on-bg: #2b3e68;
+    --toast: #2b3e68;
+    --card-shadow: none;
+}
+
+body {
+    background: var(--ui-bg);
+    color: var(--txt);
+    font-family: var(--font-ui, "Be Vietnam Pro"), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+:where(a, button, summary):focus-visible {
+    outline: 2px solid var(--acc);
+    outline-offset: 2px;
+}
+
+/* ----- Header ----- */
+.sitehead {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px 16px;
+    height: 60px;
+    padding: 0 24px;
+    background: var(--ui-bg);
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--txt);
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.brand img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.sitenav {
+    display: flex;
+    gap: 4px;
+}
+
+.sitenav a {
+    padding: 6px 12px;
+    border-radius: 8px;
+    color: var(--txt2);
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+        background 0.15s,
+        color 0.15s;
+}
+
+.sitenav a:hover {
+    background: var(--panel2);
+    color: var(--txt);
+}
+
+.sitenav a[aria-current="page"] {
+    background: var(--on-bg);
+    color: var(--txt);
+}
+
+.sitetools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+}
+
+@media (max-width: 640px) {
+    .sitehead {
+        position: static;
+        flex-wrap: wrap;
+        height: auto;
+        padding: 10px 16px;
+    }
+
+    .sitenav {
+        order: 9;
+        width: 100%;
+        overflow-x: auto;
+    }
+}
+
+/* ----- Buttons ----- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: 1px solid var(--line2);
+    border-radius: 8px;
+    background: var(--panel);
+    color: var(--txt);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+        background 0.15s,
+        border-color 0.15s;
+}
+
+.btn:hover {
+    background: var(--panel2);
+    border-color: var(--line2);
+    color: var(--txt);
+}
+
+.btn.pri {
+    background: var(--pri);
+    border-color: var(--pri);
+    color: var(--pri-ink);
+}
+
+.btn.pri:hover {
+    background: var(--pri-hover);
+    border-color: var(--pri-hover);
+    color: var(--pri-ink);
+    filter: none;
+}
+
+.btn.sm {
+    padding: 5px 12px;
+    font-size: 13px;
+}
+
+.btn.icon {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+}
+
+.btn svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
+}
+
+/* Moon in light mode, sun in dark mode */
+[data-theme="light"] .i-sun,
+[data-theme="dark"] .i-moon {
+    display: none;
+}
+
+/* ----- Choice of 2-3 options (language, slide maker tabs) ----- */
+.seg {
+    display: flex;
+    gap: 2px;
+    padding: 2px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--field);
+}
+
+.seg button {
+    padding: 6px 12px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--mut);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+    letter-spacing: 0;
+    white-space: nowrap;
+    transition:
+        background 0.15s,
+        color 0.15s;
+}
+
+.seg button:hover {
+    color: var(--txt);
+}
+
+.seg button.on {
+    background: var(--pri);
+    color: var(--pri-ink);
+}
+
+.seg.sm button {
+    padding: 5px 10px;
+    font-size: 12px;
+    letter-spacing: 0;
+}
+
+/* ----- Fields and cards ----- */
+.field {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    outline: none;
+    background-color: var(--field);
+    color: var(--txt);
+    font: inherit;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.field::placeholder {
+    color: var(--mut);
+    opacity: 1;
+}
+
+.field:focus {
+    border-color: var(--acc);
+    box-shadow: 0 0 0 1px var(--acc);
+}
+
+.card {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--panel);
+    box-shadow: none;
+}
+
+select {
+    -webkit-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%237a8dbb' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+    background-position: right 12px center;
+    background-size: 16px 16px;
+    background-repeat: no-repeat;
+    text-overflow: ellipsis;
+    cursor: pointer;
+}
+
+select.field {
+    padding-right: 36px;
+}
+
+::file-selector-button {
+    margin-right: 10px;
+    padding: 5px 12px;
+    border: 1px solid var(--line2);
+    border-radius: 8px;
+    background: var(--panel);
+    color: var(--txt);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+::file-selector-button:hover {
+    background: var(--panel2);
+}
+
+/* ----- Page title ----- */
+.pagetitle {
+    margin: 0;
+    color: var(--txt);
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 36px;
+    letter-spacing: -0.02em;
+}

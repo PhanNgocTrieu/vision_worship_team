@@ -4,23 +4,23 @@ import { titleFor } from "@/lib/data/song-display";
 import { getAllSongs, getSongBySlug } from "@/lib/data/songs";
 
 export function generateStaticParams() {
-  return getAllSongs().map((song) => ({ slug: song.slug }));
+    return getAllSongs().map((song) => ({ slug: song.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
-  const song = getSongBySlug(slug);
-  if (!song) return {};
-  const title = titleFor(song, "vi");
-  return {
-    title,
-  };
+    const { slug } = await params;
+    const song = getSongBySlug(slug);
+    if (!song) return {};
+    const title = titleFor(song, "vi");
+    return {
+        title,
+    };
 }
 
 export default async function SongPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
-  const song = getSongBySlug(slug);
-  if (!song) notFound();
+    const { slug } = await params;
+    const song = getSongBySlug(slug);
+    if (!song) notFound();
 
-  return <SongDetails song={song} />;
+    return <SongDetails song={song} />;
 }

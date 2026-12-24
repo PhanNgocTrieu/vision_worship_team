@@ -4,11 +4,11 @@ Website static của Vision Worship Team, cùng repo với tài liệu của tea
 
 Tài liệu của team nằm trong `_wst_docs/`; mọi thư mục khác là code của website.
 
-| Trang | Đường dẫn | Nội dung |
-|---|---|---|
-| Bài hát | `/songs/` | Tìm, lọc bài hát; mỗi bài có video, bản nhạc và các file trùng tên trong `_wst_docs/` |
-| Slide maker | `/slide-maker/index.html` | Dán lời → slide, trình chiếu, xuất `.pptx` |
-| Tài liệu | `/library/` | Mọi file trong `_wst_docs/`; bấm vào mở trên GitHub (sau khi đã push) |
+| Trang       | Đường dẫn                 | Nội dung                                                                              |
+| ----------- | ------------------------- | ------------------------------------------------------------------------------------- |
+| Bài hát     | `/songs/`                 | Tìm, lọc bài hát; mỗi bài có video, bản nhạc và các file trùng tên trong `_wst_docs/` |
+| Slide maker | `/slide-maker/index.html` | Dán lời → slide, trình chiếu, xuất `.pptx`                                            |
+| Tài liệu    | `/library/`               | Mọi file trong `_wst_docs/`; bấm vào mở trên GitHub (sau khi đã push)                 |
 
 Nút **Tạo slide** ở trang bài hát mở Slide maker với tên bài điền sẵn. Trong Slide maker cũng chọn được bài từ danh sách.
 
@@ -22,7 +22,7 @@ pnpm dev      # http://localhost:3000
 pnpm build    # xuất ra out/
 ```
 
-Kiểm tra trước khi commit: `pnpm lint`, `pnpm typecheck`, `pnpm test`.
+Kiểm tra trước khi commit: `pnpm format`, `pnpm lint`, `pnpm typecheck`, `pnpm test`.
 
 ## Thêm / sửa bài hát
 
@@ -35,6 +35,20 @@ Cột: `slug`, `eng-title`, `vi-title`, `author`, `genre` (tối đa 3, cách nh
 Danh sách chỉ hiện bài có tên ở ngôn ngữ đang chọn (VI / EN).
 
 **Slide của bài hát**: đặt file trong `_wst_docs/` với đúng tên bài, ví dụ `_wst_docs/_slides/_Reckless_Love.pptx`, rồi commit. Site tự ghép theo tên. Muốn tải trực tiếp từ site mà không qua GitHub thì đặt ở `public/slides/<slug>.pptx`.
+
+## Thêm tài liệu
+
+Chép file vào đúng thư mục trong `_wst_docs/`, rồi commit và push. Tài liệu cũ (trước 24/12/2026) vẫn còn trong lịch sử git, commit `c18b940`.
+
+| Thư mục                 | Mục trên site  | Kiểu xem mặc định |
+| ----------------------- | -------------- | ----------------- |
+| `_sheets`               | Bản nhạc       | Danh sách         |
+| `_translated_songs`     | Bài hát dịch   | Danh sách         |
+| `_worship_cover_create` | Ảnh bìa        | Lưới ảnh          |
+| `_bible_learning`       | Học Kinh Thánh | Danh sách         |
+| `_books_for_wst`        | Sách           | Danh sách         |
+
+Tên mục, mô tả, thứ tự và kiểu xem sửa ở `lib/ui/library-categories.ts`. Thư mục mới chưa khai báo vẫn tự hiện, dạng danh sách. Ảnh xem trước lấy từ GitHub nên chỉ hiện sau khi đã push.
 
 ## Thêm nền cho Slide maker
 

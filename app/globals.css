@@ -3,12 +3,20 @@
 @tailwind utilities;
 
 @layer base {
-  html {
-    @apply text-navy-900 bg-cream-50;
-  }
+    html {
+        @apply text-txt bg-page;
+    }
 
-  h1 { @apply text-2xl font-semibold tracking-tight; }
-  h2 { @apply text-xl font-semibold tracking-tight; }
-  h3 { @apply text-lg font-medium; }
-  a  { @apply text-navy-600 hover:text-navy-800 transition-colors; }
+    h1 {
+        @apply text-2xl font-semibold tracking-tight;
+    }
+    h2 {
+        @apply text-xl font-semibold tracking-tight;
+    }
+    h3 {
+        @apply text-lg font-medium;
+    }
+    a {
+        @apply text-txt2 hover:text-txt transition-colors;
+    }
 }

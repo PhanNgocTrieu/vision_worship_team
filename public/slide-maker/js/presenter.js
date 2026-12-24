@@ -12,17 +12,17 @@ const presenter = {
     touchStartX: null,
 };
 
-const overlay = () => $('ov');
+const overlay = () => $("ov");
 const isPresenting = () => !overlay().hidden;
 
 function openPresenter(index = 0) {
     if (!state.slides.length) {
-        toast(t('noSlides'));
+        toast(t("noSlides"));
         return;
     }
     presenter.index = index;
     overlay().hidden = false;
-    overlay().classList.remove('black');
+    overlay().classList.remove("black");
     showCurrentSlide();
     showHud();
     requestFullscreen(overlay());
@@ -30,7 +30,7 @@ function openPresenter(index = 0) {
 
 function closePresenter() {
     overlay().hidden = true;
-    $('stageVideo').pause();
+    $("stageVideo").pause();
     exitFullscreen();
 }
 
@@ -46,16 +46,16 @@ function showCurrentSlide() {
     }
     showStageVideo(videoSrc);
 
-    const stage = $('stage');
-    const previous = stage.querySelector('.slide');
+    const stage = $("stage");
+    const previous = stage.querySelector(".slide");
     if (previous) previous.remove();
     stage.appendChild(element);
-    $('pCtr').textContent = `${presenter.index + 1} / ${state.slides.length}`;
+    $("pCtr").textContent = `${presenter.index + 1} / ${state.slides.length}`;
 }
 
 /** Bật / tắt video nền. Cùng video thì chạy tiếp, không nạp lại. */
 function showStageVideo(src) {
-    const video = $('stageVideo');
+    const video = $("stageVideo");
     if (!src) {
         video.hidden = true;
         video.pause();
@@ -78,18 +78,18 @@ function goToSlide(index) {
 
 /** Sang slide trước / sau (delta = -1 / +1); tắt màn đen nếu đang bật. */
 function stepSlide(delta) {
-    overlay().classList.remove('black');
+    overlay().classList.remove("black");
     const next = Math.max(0, Math.min(state.slides.length - 1, presenter.index + delta));
     if (next !== presenter.index) goToSlide(next);
 }
 
-const toggleBlackScreen = () => overlay().classList.toggle('black');
+const toggleBlackScreen = () => overlay().classList.toggle("black");
 
 /** Hiện thanh điều khiển, tự ẩn sau 2.2 giây không động chuột. */
 function showHud() {
-    overlay().classList.add('hud-on');
+    overlay().classList.add("hud-on");
     clearTimeout(presenter.hudTimer);
-    presenter.hudTimer = setTimeout(() => overlay().classList.remove('hud-on'), 2200);
+    presenter.hudTimer = setTimeout(() => overlay().classList.remove("hud-on"), 2200);
 }
 
 /* ---------- Toàn màn hình (trình duyệt có thể từ chối — không sao) ---------- */
@@ -98,7 +98,9 @@ function requestFullscreen(element) {
     try {
         const result = element.requestFullscreen && element.requestFullscreen();
         if (result && result.catch) result.catch(() => {});
-    } catch (err) { /* bỏ qua */ }
+    } catch (err) {
+        /* bỏ qua */
+    }
 }
 
 function exitFullscreen() {
@@ -106,13 +108,15 @@ function exitFullscreen() {
         if (!document.fullscreenElement) return;
         const result = document.exitFullscreen();
         if (result && result.catch) result.catch(() => {});
-    } catch (err) { /* bỏ qua */ }
+    } catch (err) {
+        /* bỏ qua */
+    }
 }
 
 /* ---------- Sự kiện ---------- */
 
-const NEXT_KEYS = ['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'];
-const PREV_KEYS = ['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'];
+const NEXT_KEYS = ["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"];
+const PREV_KEYS = ["ArrowLeft", "ArrowUp", "PageUp", "Backspace"];
 
 function onPresenterKey(event) {
     if (!isPresenting()) return;
@@ -123,13 +127,13 @@ function onPresenterKey(event) {
     } else if (PREV_KEYS.includes(key)) {
         event.preventDefault();
         stepSlide(-1);
-    } else if (key === 'Home') {
+    } else if (key === "Home") {
         goToSlide(0);
-    } else if (key === 'End') {
+    } else if (key === "End") {
         goToSlide(state.slides.length - 1);
-    } else if (key === 'b' || key === 'B' || key === '.') {
+    } else if (key === "b" || key === "B" || key === ".") {
         toggleBlackScreen();
-    } else if (key === 'Escape') {
+    } else if (key === "Escape") {
         closePresenter();
     }
 }
@@ -143,23 +147,33 @@ function initPresenter() {
             action();
         };
     };
-    button('pPrev', () => { stepSlide(-1); showHud(); });
-    button('pNext', () => { stepSlide(1); showHud(); });
-    button('pBlack', toggleBlackScreen);
-    button('pClose', closePresenter);
+    button("pPrev", () => {
+        stepSlide(-1);
+        showHud();
+    });
+    button("pNext", () => {
+        stepSlide(1);
+        showHud();
+    });
+    button("pBlack", toggleBlackScreen);
+    button("pClose", closePresenter);
 
-    ov.addEventListener('mousemove', showHud);
+    ov.addEventListener("mousemove", showHud);
     // Bấm 1/3 bên trái = lùi, phần còn lại = tới
-    ov.addEventListener('click', (event) => {
-        if (event.target.closest('.hud')) return;
+    ov.addEventListener("click", (event) => {
+        if (event.target.closest(".hud")) return;
         stepSlide(event.clientX < window.innerWidth / 3 ? -1 : 1);
     });
 
     // Vuốt ngang trên điện thoại
-    ov.addEventListener('touchstart', (event) => {
-        presenter.touchStartX = event.touches[0].clientX;
-    }, { passive: true });
-    ov.addEventListener('touchend', (event) => {
+    ov.addEventListener(
+        "touchstart",
+        (event) => {
+            presenter.touchStartX = event.touches[0].clientX;
+        },
+        { passive: true },
+    );
+    ov.addEventListener("touchend", (event) => {
         if (presenter.touchStartX == null) return;
         const dx = event.changedTouches[0].clientX - presenter.touchStartX;
         presenter.touchStartX = null;
@@ -169,5 +183,5 @@ function initPresenter() {
         }
     });
 
-    document.addEventListener('keydown', onPresenterKey);
+    document.addEventListener("keydown", onPresenterKey);
 }
