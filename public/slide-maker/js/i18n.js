@@ -160,7 +160,7 @@ const I18N = {
         clearImg: "Bỏ ảnh",
         hintUpStatic: "Hoặc copy một ảnh (từ web, ảnh chụp màn hình…) rồi nhấn <b>Ctrl+V</b> ở bất kỳ đâu trên trang.",
         hintUpDynamic:
-            "Chọn file <b>.gif</b>, <b>.mp4</b> hoặc <b>.webm</b>. GIF chuyển động ở mọi nơi, kể cả PowerPoint. Video chạy khi <b>trình chiếu</b> (xem trước chỉ hiện khung hình tĩnh); trong PowerPoint video được thay bằng khung hình tĩnh.",
+            "Chọn file <b>.gif</b>, <b>.mp4</b> hoặc <b>.webm</b>. GIF chuyển động ở mọi nơi, kể cả PowerPoint. Video chạy khi <b>trình chiếu</b> (xem trước chỉ hiện khung hình tĩnh) và trong PowerPoint nếu bật <b>Nhúng video</b>, trừ .webm. Nên dùng video 1080p, dưới 25 MB và dưới 1 phút.",
         lblDim: "Làm tối ảnh nền",
 
         // Xem trước & trình chiếu
@@ -261,8 +261,15 @@ const I18N = {
             "Video tự chạy và lặp lại khi trình chiếu bằng Microsoft PowerPoint. WPS Office có thể không hiện chữ trên video — khi đó bỏ chọn để dùng ảnh tĩnh của video.",
         videoPptxStill:
             'File PowerPoint dùng ảnh tĩnh của video nền (bật "Nhúng video vào PowerPoint" ở mục Nền để nhúng video)',
-        videoPptxHeavy:
-            "Video nền quá nặng (lớn hơn 1080p hoặc bitrate cao) — PowerPoint có thể giật rồi dừng giữa chừng. Nên nén video về 1080p, dưới 12 Mbps",
+        bigVideoTitle: "Video này khá nặng, bạn có chắc muốn dùng không?",
+        bigVideoSize: "Dung lượng {x} MB (nên dưới {max} MB)",
+        bigVideoLength: "Dài {x} phút (nên dưới {max} phút)",
+        bigVideoWidth: "Độ phân giải {x} (nên từ 1920×1080 trở xuống)",
+        bigVideoBitrate: "Bitrate {x} Mbps (nên dưới {max} Mbps)",
+        bigVideoNote:
+            "Khi trình chiếu, video có thể giật, lag hoặc dừng giữa chừng, nhất là trong PowerPoint. File .pptx cũng sẽ nặng và tải lâu hơn.",
+        bigVideoCancel: "Chọn video khác",
+        bigVideoUse: "Vẫn dùng video này",
         videoPptxOk: "Đã nhúng video nền vào PowerPoint — tự chạy, lặp lại và tắt tiếng khi trình chiếu",
         videoPptxWebm: "PowerPoint không chạy được video WebM — file dùng khung hình tĩnh. Hãy dùng video MP4",
         videoPptxFail: "Không đọc được file video ({x}) — file dùng khung hình tĩnh của video",
@@ -425,7 +432,7 @@ const I18N = {
         clearImg: "Remove",
         hintUpStatic: "Or copy an image (from the web, a screenshot…) and press <b>Ctrl+V</b> anywhere on the page.",
         hintUpDynamic:
-            "Pick a <b>.gif</b>, <b>.mp4</b> or <b>.webm</b> file. GIFs animate everywhere, including PowerPoint. Videos play in the <b>presenter</b> (the preview shows a still frame); in PowerPoint they are replaced by a still frame.",
+            "Pick a <b>.gif</b>, <b>.mp4</b> or <b>.webm</b> file. GIFs animate everywhere, including PowerPoint. Videos play in the <b>presenter</b> (the preview shows a still frame), and in PowerPoint when <b>Embed video</b> is on, except .webm. Best: 1080p, under 25 MB and under 1 minute.",
         lblDim: "Darken background image",
 
         // Preview & presenter
@@ -527,8 +534,15 @@ const I18N = {
             "The video autoplays and loops in Microsoft PowerPoint slideshows. WPS Office may hide the text over the video — uncheck to use a still frame instead.",
         videoPptxStill:
             'The PowerPoint file uses a still frame of the video background (turn on "Embed video in PowerPoint" under Background to embed the video)',
-        videoPptxHeavy:
-            "The background video is very heavy (above 1080p or high bitrate) — PowerPoint may stutter and stop midway. Re-encode it to 1080p under 12 Mbps",
+        bigVideoTitle: "This video is quite heavy. Use it anyway?",
+        bigVideoSize: "Size {x} MB (best under {max} MB)",
+        bigVideoLength: "Length {x} min (best under {max} min)",
+        bigVideoWidth: "Resolution {x} (best at 1920×1080 or less)",
+        bigVideoBitrate: "Bitrate {x} Mbps (best under {max} Mbps)",
+        bigVideoNote:
+            "The video may stutter, lag or stop midway while presenting, especially in PowerPoint. The .pptx file will also be larger and slower to download.",
+        bigVideoCancel: "Choose another video",
+        bigVideoUse: "Use this video",
         videoPptxOk: "Video background embedded in PowerPoint — it autoplays, loops and is muted in the slideshow",
         videoPptxWebm: "PowerPoint can’t play WebM video — the file uses a still frame. Use an MP4 video instead",
         videoPptxFail: "Couldn’t read the video file ({x}) — the file uses a still frame of the video",

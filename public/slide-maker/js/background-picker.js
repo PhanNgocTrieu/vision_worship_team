@@ -105,6 +105,61 @@ function highlightSelectedPreset() {
     });
 }
 
+/* ---------- Video lớn / dài: hỏi trước khi dùng ---------- */
+
+/** Vượt một trong các mức này thì hỏi lại. Video từng làm PowerPoint (Mac) dừng giữa chừng: 4K 19 MB,
+    1080p 28 Mbps 30 MB, 1080p 32 MB; nén còn 9–21 MB thì chạy ổn. Video có sẵn: 12 MB, 20 giây. */
+const VIDEO_LIMITS = { megabytes: 25, seconds: 60, width: 1920, mbps: 12 };
+
+/** Những điểm vượt mức của file video, dạng câu để hiện cho người dùng ([] = không vượt). */
+async function videoProblems(file) {
+    const url = URL.createObjectURL(file);
+    let meta;
+    try {
+        meta = await videoMetadata(url);
+    } catch (err) {
+        return []; // không đọc được → addUploadedVideo sẽ báo lỗi
+    } finally {
+        URL.revokeObjectURL(url);
+    }
+    const megabytes = file.size / 1e6;
+    const mbps = (megabytes * 8) / meta.duration;
+    const problems = [];
+    if (megabytes > VIDEO_LIMITS.megabytes)
+        problems.push(t("bigVideoSize", { x: Math.ceil(megabytes), max: VIDEO_LIMITS.megabytes }));
+    if (meta.duration > VIDEO_LIMITS.seconds)
+        problems.push(
+            t("bigVideoLength", { x: formatDuration(meta.duration), max: formatDuration(VIDEO_LIMITS.seconds) }),
+        );
+    if (meta.width > VIDEO_LIMITS.width) problems.push(t("bigVideoWidth", { x: `${meta.width}×${meta.height}` }));
+    if (mbps > VIDEO_LIMITS.mbps) problems.push(t("bigVideoBitrate", { x: Math.ceil(mbps), max: VIDEO_LIMITS.mbps }));
+    return problems;
+}
+
+/** 95 → "1:35" */
+function formatDuration(seconds) {
+    const total = Math.ceil(seconds);
+    return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
+}
+
+/** Hiện hộp thoại liệt kê các điểm vượt mức. Trả về true nếu người dùng vẫn muốn dùng video (Esc = không). */
+function confirmBigVideo(name, problems) {
+    const dialog = $("bigVideo");
+    $("bigVideoName").textContent = name;
+    $("bigVideoList").replaceChildren(
+        ...problems.map((problem) => {
+            const item = document.createElement("li");
+            item.textContent = problem;
+            return item;
+        }),
+    );
+    return new Promise((resolve) => {
+        dialog.returnValue = "";
+        dialog.addEventListener("close", () => resolve(dialog.returnValue === "use"), { once: true });
+        dialog.showModal();
+    });
+}
+
 /* ---------- Ảnh tải lên / dán ---------- */
 
 async function useUploadedImage(blob, successMessage) {
@@ -115,6 +170,13 @@ async function useUploadedImage(blob, successMessage) {
         $("bgFile").value = "";
         toast(t(isDynamicMode() ? "needGif" : "needStatic"));
         return;
+    }
+    if (isVideo) {
+        const problems = await videoProblems(blob);
+        if (problems.length && !(await confirmBigVideo(blob.name, problems))) {
+            $("bgFile").value = ""; // giữ nền đang dùng
+            return;
+        }
     }
     try {
         const id = isVideo ? await addUploadedVideo(blob) : await addUploadedImage(blob);

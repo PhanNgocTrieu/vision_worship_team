@@ -11,10 +11,6 @@ const PPTX_LIBRARY_URLS = [
         curl -sL <url> | openssl dgst -sha384 -binary | openssl base64 -A */
 const PPTX_LIBRARY_INTEGRITY = "sha384-Cck14aA9cifjYolcnjebXRfWGkz5ltHMBiG4px/j8GS+xQcb7OhNQWZYyWjQ+UwQ";
 
-/** Video nền nặng (4K hoặc bitrate quá cao) dễ làm PowerPoint khựng rồi dừng giữa chừng → cảnh báo khi vượt ngưỡng. */
-const PPT_VIDEO_MAX_WIDTH = 1920;
-const PPT_VIDEO_MAX_MBPS = 12;
-
 /** Kích thước slide LAYOUT_WIDE (inch). */
 const PPT_WIDTH = 13.333;
 const PPT_HEIGHT = 7.5;
@@ -63,8 +59,6 @@ async function exportPptx() {
                 const video = await loadVideoForPptx(background);
                 videos.set(src, video);
                 notes.add(t("videoPptxOk"));
-                const mbps = (video.bytes.byteLength * 8) / (video.durationMs / 1000) / 1e6;
-                if (video.width > PPT_VIDEO_MAX_WIDTH || mbps > PPT_VIDEO_MAX_MBPS) notes.add(t("videoPptxHeavy"));
             } catch (err) {
                 notes.add(err.code === "webm" ? t("videoPptxWebm") : t("videoPptxFail", { x: err.message || "" }));
             }
@@ -451,7 +445,7 @@ function videoMetadata(src) {
         video.preload = "metadata";
         video.onloadedmetadata = () =>
             resolve({
-                duration: Number.isFinite(video.duration) ? video.duration : 20,
+                duration: Number.isFinite(video.duration) ? video.duration : 20, // WebM quay màn hình không ghi thời lượng
                 width: video.videoWidth || 1920,
                 height: video.videoHeight || 1080,
             });

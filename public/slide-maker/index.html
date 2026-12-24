@@ -824,6 +824,19 @@
             <div class="hud tr"><button id="pClose" data-i18n="pClose">✕ Thoát</button></div>
         </div>
 
+        <dialog id="bigVideo" class="dialog" aria-labelledby="bigVideoTitle">
+            <form method="dialog">
+                <h2 id="bigVideoTitle" data-i18n="bigVideoTitle">Video này khá nặng, bạn có chắc muốn dùng không?</h2>
+                <p id="bigVideoName" class="dialog-file"></p>
+                <ul id="bigVideoList"></ul>
+                <p data-i18n="bigVideoNote">Khi trình chiếu, video có thể giật, lag hoặc dừng giữa chừng.</p>
+                <div class="dialog-actions">
+                    <button class="btn" value="" data-i18n="bigVideoCancel">Chọn video khác</button>
+                    <button class="btn pri" value="use" data-i18n="bigVideoUse">Vẫn dùng video này</button>
+                </div>
+            </form>
+        </dialog>
+
         <div id="toast"></div>
         <style id="bgRules"></style>
 
